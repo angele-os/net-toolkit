@@ -983,6 +983,7 @@ button {
 .pastille--libre { background: repeating-linear-gradient(45deg, #C7C7CE 0 2px, var(--fond-doux) 2px 5px); }
 
 /* Tableau : la même couleur devant chaque nom */
+.table-cards :is(th, td) { padding-right: .8rem; }
 .table-cards tbody th { position: relative; padding-left: 1.5rem; }
 
 .table-cards tbody th::before {
@@ -1117,7 +1118,7 @@ button {
 /* Tableau étroit : chaque sous-réseau devient une fiche. On mesure la zone du tableau, pas l'écran.
    « screen » : à l'impression, on garde un vrai tableau. */
 @media screen {
-  @container (max-width: 65rem) {
+  @container (max-width: 75rem) {
     .table-cards,
     .table-cards tbody,
     .table-cards tr,
