@@ -7,62 +7,37 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ECEDE8">
+  <meta name="theme-color" content="#FFFFFF">
   <!-- Une page d'erreur ne doit pas apparaître dans les moteurs de recherche -->
   <meta name="robots" content="noindex">
   <title>Page introuvable — net-toolkit</title>
   <!-- Chemins ABSOLUS (/css/…) : cette page est affichée pour n'importe quelle adresse inconnue,
        par ex. /a/b/c ; un chemin relatif chercherait alors /a/b/css/style.css. -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preload" href="/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-opsz-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-  <header class="site-header">
-    <div class="wrap site-header__inner">
-      <a class="brand" href="https://ange-bonkoski.fr"><span class="brand__mono" aria-hidden="true">AB</span><span class="brand__nom">Ange Bonkoski</span></a>
-      <p class="site-header__outil"><span class="site-header__nom">net-toolkit</span> <span class="site-header__version">v1.1.0</span></p>
-      <a class="header-link" href="https://github.com/angele-os/net-toolkit">
-        <span>Code source</span>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-      </a>
+  <header class="barre">
+    <div class="capsule">
+      <a class="marque" href="/">net-toolkit</a>
+      <nav class="liens" aria-label="Navigation principale">
+        <a href="https://github.com/angele-os/net-toolkit">Code</a>
+        <a href="https://ange-bonkoski.fr">Portfolio</a>
+      </nav>
     </div>
   </header>
 
-  <main id="contenu" class="wrap">
-    <section class="hero hero--court" aria-labelledby="titre">
-      <div class="hero__haut">
-        <p class="eyebrow">ERREUR 404</p>
-        <h1 id="titre"><span class="ligne"><span class="ligne__in">Page introuvable</span></span></h1>
-        <!-- Le fil s'arrête ici : un bout de câble sans prise, débranché (décoratif). -->
-        <div class="fil" aria-hidden="true"><span class="fil__bout"></span></div>
+  <main id="contenu" class="scene-nom">
+    <h1 class="sr-only">Erreur 404 : page introuvable</h1>
+    <!-- La goutte de verre remplace le zéro. Même dessin que le titre de l'accueil, sans script. -->
+    <svg class="nom nom-404" viewBox="0 -753.3 1819.7 777" data-cx="909.7" data-cy="389.5" data-rx="156.4" data-ry="261" aria-hidden="true" focusable="false"><defs><radialGradient id="ge-fond" cx=".56" cy=".8" r=".95"><stop offset="0" stop-color="#C1E4D9"/><stop offset=".45" stop-color="#428D79"/><stop offset="1" stop-color="#002219"/></radialGradient><radialGradient id="ge-eclat"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".4"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><clipPath id="ge-creux"><path d="M938.2 -102.8Q986.6 -102.8 1021.6 -134.5Q1056.5 -166.1 1075.5 -224.3Q1094.5 -282.4 1094.5 -363.3Q1094.5 -444.6 1075.5 -503Q1056.5 -561.4 1021.5 -593.1Q986.4 -624.7 938.2 -624.7Q889.6 -624.7 854.4 -593.1Q819.2 -561.4 800.4 -503Q781.7 -444.6 781.7 -363.3Q781.7 -282.4 800.7 -224.3Q819.6 -166.1 854.8 -134.5Q889.9 -102.8 938.2 -102.8Z"/></clipPath></defs><path class="lettre" transform="translate(-28.4 0)" d="M28.4 -159.3V-269.6L352 -727.5H525.8V-270.8H623.2V-159.3H525.8V0H392.3V-159.3ZM392.3 -590H391.8L166.9 -271.8V-270.8H392.3V-590Z"/><path class="lettre" transform="translate(-28.4 0)" d="M938.1 11.7Q848.2 11.7 783.2 -34Q718.3 -79.7 683.1 -163.7Q647.9 -247.7 647.9 -363.3Q647.9 -478.9 682.9 -563.3Q717.9 -647.7 783 -693.5Q848 -739.3 938.2 -739.3Q1028.4 -739.3 1093.2 -693.3Q1158 -647.4 1193.1 -563.3Q1228.3 -479.1 1228.3 -363.2Q1228.3 -247.7 1193.3 -163.7Q1158.4 -79.7 1093.2 -34Q1028 11.7 938.1 11.7ZM938.2 -102.8Q986.6 -102.8 1021.6 -134.5Q1056.5 -166.1 1075.5 -224.3Q1094.5 -282.4 1094.5 -363.3Q1094.5 -444.6 1075.5 -503Q1056.5 -561.4 1021.5 -593.1Q986.4 -624.7 938.2 -624.7Q889.6 -624.7 854.4 -593.1Q819.2 -561.4 800.4 -503Q781.7 -444.6 781.7 -363.3Q781.7 -282.4 800.7 -224.3Q819.6 -166.1 854.8 -134.5Q889.9 -102.8 938.2 -102.8Z"/><path class="lettre" transform="translate(-28.4 0)" d="M1253.2 -159.3V-269.6L1576.8 -727.5H1750.7V-270.8H1848.1V-159.3H1750.7V0H1617.2V-159.3ZM1617.2 -590H1616.6L1391.8 -271.8V-270.8H1617.2V-590Z"/><g class="goutte"><path transform="translate(-28.4 0)" fill="#002219" stroke="#002219" stroke-width="2.5" d="M938.2 -102.8Q986.6 -102.8 1021.6 -134.5Q1056.5 -166.1 1075.5 -224.3Q1094.5 -282.4 1094.5 -363.3Q1094.5 -444.6 1075.5 -503Q1056.5 -561.4 1021.5 -593.1Q986.4 -624.7 938.2 -624.7Q889.6 -624.7 854.4 -593.1Q819.2 -561.4 800.4 -503Q781.7 -444.6 781.7 -363.3Q781.7 -282.4 800.7 -224.3Q819.6 -166.1 854.8 -134.5Q889.9 -102.8 938.2 -102.8Z"/><g transform="translate(-28.4 0)"><g clip-path="url(#ge-creux)"><path fill="url(#ge-fond)" d="M938.2 -102.8Q986.6 -102.8 1021.6 -134.5Q1056.5 -166.1 1075.5 -224.3Q1094.5 -282.4 1094.5 -363.3Q1094.5 -444.6 1075.5 -503Q1056.5 -561.4 1021.5 -593.1Q986.4 -624.7 938.2 -624.7Q889.6 -624.7 854.4 -593.1Q819.2 -561.4 800.4 -503Q781.7 -444.6 781.7 -363.3Q781.7 -282.4 800.7 -224.3Q819.6 -166.1 854.8 -134.5Q889.9 -102.8 938.2 -102.8Z"/><image href="/img/goutte.webp" x="781.7" y="-624.7" width="312.8" height="521.9" preserveAspectRatio="none"/></g></g><ellipse class="eclat" cx="909.7" cy="-307.6" rx="97" ry="130.5" fill="url(#ge-eclat)"/></g></svg>
+    <div class="scene-bas">
+      <p class="metier">Cette adresse n'existe dans aucun sous-réseau.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="/"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span>Revenir au calculateur</span></span></a>
       </div>
-      <div class="hero__bas">
-        <p class="hero__role">Le câble n'est branché nulle part.</p>
-        <p class="lead">Cette adresse ne correspond à aucune page de l'outil. Le lien est peut-être incomplet ou la page a été déplacée.</p>
-      </div>
-    </section>
-
-    <div class="panel panel--court">
-      <p>Le calculateur IPv4 et VLSM se trouve sur la page d'accueil.</p>
-      <p class="panel__action">
-        <a class="btn btn--primary" href="/">Retour au calculateur</a>
-      </p>
     </div>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <p>net-toolkit — licence MIT</p>
-      <p class="site-footer__liens">
-        <a href="https://ange-bonkoski.fr">Portfolio</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://github.com/angele-os/net-toolkit">Dépôt GitHub</a>
-      </p>
-    </div>
-  </footer>
 </body>
 </html>

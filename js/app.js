@@ -173,7 +173,7 @@ async function copier(bouton, texte) {
     annoncer('Copie impossible : le navigateur a refusé l’accès au presse-papiers.');
     return;
   }
-  // L'icône devient une coche (voir .is-copied dans style.css) pendant 2 secondes.
+  // Le bouton se referme en cercle et montre une coche (voir .is-copied dans style.css) pendant 2 secondes.
   bouton.classList.add('is-copied');
   annoncer('Copié');
   clearTimeout(minuteursCopie.get(bouton));
@@ -531,7 +531,7 @@ formVlsm.addEventListener('submit', (event) => {
 /* ==================== Barre de répartition (SVG) ==================== */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-// Nombre de teintes de violet qui se succèdent (classes .seg-0 à .seg-3 dans style.css).
+// Nombre de teintes qui se succèdent (classes .seg-0 à .seg-3 dans style.css).
 const NB_TEINTES = 4;
 
 // Pourcentage lisible : 12.5 → « 12,5 % » ; un tout petit bloc → « < 0,1 % » plutôt que « 0 % ».
