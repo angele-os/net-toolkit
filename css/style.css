@@ -1,49 +1,27 @@
 /* ==========================================================================
    net-toolkit — styles
-   Identité « le fil », reprise du portfolio (ange-bonkoski.fr) : papier gris chaud,
-   encre presque noire, grands titres serif, et un câble orange comme seul accent.
-   Ici c'est un outil : le fil part de la prise du titre, les trois onglets sont les
-   ports d'un panneau de brassage, et les configurations Cisco s'affichent sur le seul
-   panneau sombre de la page (encre sur papier, inversé).
+   Même langage que le portfolio (ange-bonkoski.fr) : une page blanche, un seul objet par
+   écran, de très grands titres, et du verre seulement sur ce qui se touche.
+   Ce qui est propre à cet outil : le verre est vert, comme le voyant d'un lien réseau
+   actif, et les seules couleurs de la page sont celles des sous-réseaux.
 
    SOMMAIRE (Ctrl+F sur le numéro pour sauter à une partie)
-    1. Polices            7. Onglets (ports)       13. Générateur Cisco
-    2. Variables          8. Feuille et exemples   14. Configurations (panneau sombre)
-    3. Base               9. Formulaires           15. Pied de page, page 404
-    4. En-tête           10. Boutons               16. Apparitions
-    5. Hero, prise, fil  11. Résultats (commun)    17. Responsive
-    6. Dessins SVG       12. Plan VLSM             18. Impression
-                                                   19. Préférences d'accessibilité
+    1. Polices et variables    7. Onglets               13. Page 404
+    2. Base                    8. Formulaires           14. Apparitions, sauts
+    3. Boutons                 9. Résultats (commun)    15. Petits écrans
+    4. Barre                  10. Plan VLSM             16. Impression
+    5. Accueil, goutte        11. Générateur Cisco      17. Préférences d'accessibilité
+    6. Réseau découpé         12. Fin de page
    ========================================================================== */
 
-/* 1. POLICES ---------------------------------------------------------------
-   Toutes servies par le site (licence SIL OFL 1.1, voir fonts/README.md) : la CSP
-   « font-src 'self' » interdit de toute façon les polices venues d'ailleurs.
-   - Newsreader : titres et grands chiffres (fichier variable), plus une italique.
-   - Instrument Sans : interface et textes.
-   - IBM Plex Mono : uniquement les données (adresses IP, masques, préfixes, configurations). */
+/* 1. POLICES ET VARIABLES ---------------------------------------------------
+   Servies par le site (licence SIL OFL 1.1, voir fonts/README.md).
+   - Inter : toute la page. « tabular-nums » donne la même largeur à chaque chiffre.
+   - IBM Plex Mono : seulement les configurations Cisco et le binaire, à lire en colonnes. */
 @font-face {
-  font-family: 'Newsreader';
-  src: url('../fonts/newsreader-latin-opsz-normal.woff2') format('woff2');
-  font-weight: 200 800;      /* police variable : toutes les graisses dans un seul fichier */
-  font-style: normal;
-  font-display: swap;        /* affiche le texte tout de suite avec une police de secours */
-}
-
-@font-face {
-  font-family: 'Newsreader';
-  src: url('../fonts/newsreader-latin-wght-italic.woff2') format('woff2');
-  font-weight: 200 800;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Instrument Sans';
-  src: url('../fonts/instrument-sans-latin-standard-normal.woff2') format('woff2');
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin-opsz-wght-normal.woff2') format('woff2');
   font-weight: 400 700;
-  font-stretch: 75% 100%;
-  font-style: normal;
   font-display: swap;
 }
 
@@ -51,53 +29,50 @@
   font-family: 'IBM Plex Mono';
   src: url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
-  font-style: normal;
   font-display: swap;
 }
 
-/* 2. VARIABLES ------------------------------------------------------------- */
 :root {
-  /* Couleurs du portfolio (contrastes mesurés sur --paper, puis sur --sheet) */
-  --paper: #ECEDE8;          /* papier gris : le fond de la page */
-  --sheet: #FAFAF7;          /* feuille posée sur le papier : la zone de travail */
-  --ink: #15181B;            /* encre : 15,1:1 et 17,0:1 */
-  --ink-2: #42484E;          /* texte secondaire : 7,9:1 et 8,9:1 */
-  --ink-3: #5C6268;          /* texte discret : 5,2:1 et 5,9:1 */
-  --wire: #EE4F1A;           /* le câble : jamais utilisé pour du texte */
-  --wire-deep: #A5360B;      /* le même orange, assombri pour le texte : 5,6:1 et 6,3:1 */
-  --led: #128A49;            /* voyant sur fond clair */
-  --led-bright: #43E08A;     /* voyant sur fond sombre */
-  --ok: #0E7A40;             /* « copié » : vert assombri pour le texte, 5,2:1 sur --sheet */
-  --error: #A8201A;          /* erreurs : rouge distinct de l'orange du câble, 7,0:1 sur --sheet */
-  --line: rgba(21, 24, 27, .2);
-  --line-soft: rgba(21, 24, 27, .11);
-  --field-line: rgba(21, 24, 27, .56);   /* bord des champs : 4,1:1, un champ doit se voir (WCAG 1.4.11) */
-  --paper-soft: rgba(236, 237, 232, .74);  /* texte discret sur le panneau sombre : 8,7:1 */
-  --paper-line: rgba(236, 237, 232, .22);
+  --encre: #1D1D1F;
+  --doux: #6E6E73;           /* texte second : 5,1:1 sur blanc */
+  --gris: #86868B;           /* bord des champs (3,6:1) et suite des grands titres */
+  --trait: #D9D9DE;
+  --fond-doux: #F5F5F7;
+  --erreur: #B3261E;         /* 6,5:1 sur blanc */
 
-  /* Profondeur : une ombre courte et nette + une ombre longue et diffuse */
-  --shadow-sheet: 0 1px 1px rgba(21, 24, 27, .06), 0 10px 20px -10px rgba(21, 24, 27, .2), 0 36px 60px -34px rgba(21, 24, 27, .34);
+  /* Le verre vert. Pour changer de teinte : ces deux dégradés, img/goutte.webp et favicon.svg */
+  --verre: radial-gradient(88% 104% at 78% 116%, #85CCB7 0%, #4D9884 17%, #0B6350 38%, #00352A 64%, #001C15 88%, #00140E 100%);
+  --verre-fin: radial-gradient(100% 120% at 88% -12%, #4C9783 0%, #196B58 20%, #013E31 46%, #001F18 76%, #000F0A 100%);
 
-  --r-sm: 6px;
-  --r-md: 12px;
-  --r-lg: 26px;
+  /* Les sous-réseaux : quatre teintes qui tournent, les mêmes dans la scène, la barre et le tableau */
+  --t0: #A9D3BC;
+  --t1: #F4BE98;
+  --t2: #A8C8E8;
+  --t3: #F0D585;
+  --libre: #ECECF0;
 
-  /* Mise en page */
-  --wrap: 1360px;
-  --gutter: clamp(1rem, 6.4vw, 4.5rem);
-  --nav-h: 4.25rem;
-  --sheet-pad: clamp(1.1rem, 4.2vw, 3.25rem);
-  --etat-w: 15.5rem;          /* largeur de la colonne de la prise, à droite du titre */
-  --jack-w: 44px;             /* largeur de la prise : le câble est centré dessus */
+  --marge: clamp(1.25rem, 5.2vw, 7rem);
+  --rythme: clamp(5rem, 10vw, 10rem);
+  --arrondi: clamp(2rem, 3.4vw, 3.25rem);
+  --rayon-champ: .95rem;
 
-  --ease: cubic-bezier(.16, 1, .3, 1);
-
-  --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Mouvements : une sortie rapide, et deux ressorts (le premier dépasse un peu, le second non) */
+  --sortie: cubic-bezier(.16, 1, .3, 1);
+  --ressort: cubic-bezier(.3, 1.5, .5, 1);
+  --ressort-doux: cubic-bezier(.2, .8, .2, 1);
 }
 
-/* 3. BASE ------------------------------------------------------------------ */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ressort: linear(0, .06, .202, .38, .561, .723, .856, .955, 1.023, 1.062, 1.081, 1.083, 1.075, 1.062, 1.047, 1.032, 1.019, 1.009, 1.002, .997, .994, .993, .993, .994, .995, .996, .998, .999, 1);
+    --ressort-doux: linear(0, .063, .196, .344, .483, .602, .7, .776, .835, .88, .913, .937, .955, .968, .977, .984, .989, .992, .994, .996, .997, .998, .999, .999, 1);
+  }
+}
+
+/* 2. BASE ------------------------------------------------------------------ */
 *,
 *::before,
 *::after {
@@ -107,2346 +82,1235 @@
 }
 
 html {
-  scrollbar-color: var(--ink-3) transparent;
-  scroll-padding-top: calc(var(--nav-h) + 1.25rem);
+  /* Au-delà de 2 200 px de large, tout grandit avec l'écran */
+  font-size: clamp(100%, min(.72vw, 1.5vh), 150%);
+  scroll-padding-top: 6rem;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  /* Le grain de papier est un petit fichier SVG : la CSP interdit les images « data: » */
-  background: var(--paper) url('grain.svg');
-  color: var(--ink);
+  background: #fff;
+  color: var(--encre);
   font-family: var(--sans);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  letter-spacing: -.012em;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
   overflow-wrap: break-word;
-}
-
-main {
-  flex: 1;
 }
 
 /* L'attribut hidden cache toujours l'élément, même si une règle plus bas lui donne un display */
 [hidden] { display: none !important; }
 
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-a {
-  color: inherit;
-}
-
-ul,
-ol {
-  list-style: none;
-}
+h1, h2, h3 { font-size: inherit; font-weight: 600; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+ul, ol { list-style: none; }
+svg { display: block; max-width: 100%; }
+a { color: inherit; }
+strong { font-weight: 600; }
+code { font-family: var(--mono); font-size: .92em; }
 
 button,
 input,
 select {
   font: inherit;
+  letter-spacing: inherit;
   color: inherit;
 }
 
 button {
-  background: none;
   border: 0;
+  background: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-h1,
-h2,
-h3 {
-  color: var(--ink);
-  font-weight: 400;
-  text-wrap: balance;
-}
+::selection { background: var(--encre); color: #fff; }
 
-p,
-li {
-  text-wrap: pretty;
-}
-
-p {
-  color: var(--ink-2);
-}
-
-strong {
-  font-weight: 650;
-  color: var(--ink);
-}
-
-code {
-  font-family: var(--mono);
-  font-size: .92em;
-}
-
-::selection {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-/* Indicateur de focus : toujours visible au clavier, orange foncé (5,6:1 sur le papier) */
 :focus-visible {
-  outline: 2px solid var(--wire-deep);
+  outline: 3px solid var(--encre);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
+
+/* Sections visées par un lien, et panneaux d'onglet : ils reçoivent le focus sans être des commandes */
+[tabindex="-1"]:not(.tab):focus-visible { outline: none; }
 
 .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
-  padding: 0;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
 }
 
-.svg-defs {
-  position: absolute;
-}
+.large { width: 100%; padding-inline: var(--marge); }
 
-.skip-link {
-  position: absolute;
-  left: 1rem;
-  top: -5rem;
-  z-index: 6000;
-  padding: .8rem 1.3rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 600;
+.ic { width: 1.2rem; height: 1.2rem; flex: none; }
+
+/* Chiffres de même largeur : dans les tableaux, les adresses s'alignent d'une ligne à l'autre */
+.data-table .mono,
+.data-table .num { font-variant-numeric: tabular-nums; }
+
+.evitement {
+  position: fixed;
+  z-index: 100;
+  top: .75rem;
+  left: var(--marge);
+  padding: .8rem 1.4rem;
+  border-radius: 99px;
+  background: var(--encre);
+  color: #fff;
   text-decoration: none;
-  transition: top .25s var(--ease);
+  transform: translateY(-250%);
 }
 
-.skip-link:focus {
-  top: 1rem;
-  outline-color: var(--wire);
-}
+.evitement:focus { transform: none; }
 
-/* Données techniques : toujours en IBM Plex Mono, chiffres de même largeur */
-.mono {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.num {
-  font-variant-numeric: tabular-nums;
-}
-
-.icon {
-  width: 1.05rem;
-  height: 1.05rem;
-  flex-shrink: 0;
-}
-
-.wrap {
-  width: 100%;
-  max-width: var(--wrap);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-
-/* 4. EN-TÊTE ----------------------------------------------------------------
-   Même barre que le portfolio : monogramme cerclé, nom, puis le lien vers le code. */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 5000;
-  background: rgba(236, 237, 232, .9);
-  border-bottom: 1px solid var(--line-soft);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-
-.site-header__inner {
-  display: flex;
-  align-items: center;
-  gap: .75rem 1.25rem;
-  height: var(--nav-h);
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: .7rem;
-  min-height: 44px;
-  font-weight: 600;
-  font-size: .98rem;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.brand__mono {
-  display: grid;
-  place-items: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  padding-top: .08em;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: .95rem;
-  line-height: 1;
-  transition: background-color .25s, color .25s;
-}
-
-/* Nom de l'outil et version : une information secondaire, en mono, derrière un filet */
-.site-header__outil {
-  display: none;
-  align-items: baseline;
-  gap: .5rem;
-  padding-left: 1.25rem;
-  border-left: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: .84rem;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
-.site-header__nom {
-  color: var(--ink);
-}
-
-.site-header__version {
-  color: var(--ink-3);
-}
-
-.header-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  min-height: 44px;
-  margin-left: auto;
-  padding: 0 1.05rem 0 1.15rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  font-size: .9rem;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color .25s, color .25s;
-}
-
-.header-link .icon {
-  width: .95rem;
-  height: .95rem;
-  transition: transform .35s var(--ease);
-}
-
-/* 5. HERO, PRISE, FIL -------------------------------------------------------
-   Le titre à gauche, la prise réseau à droite. Le câble descend de la prise,
-   tourne, et souligne le titre jusqu'à la marge : c'est la signature du portfolio. */
-.hero {
-  padding: clamp(2.25rem, 6vw, 4.75rem) 0 clamp(2.5rem, 5vw, 4rem);
-}
-
-.hero__haut {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  /* Petits écrans : le câble longe le bord droit, le titre lui laisse la place */
-  padding-right: calc(var(--jack-w) + .85rem);
-}
-
-.eyebrow {
-  font-family: var(--mono);
-  font-size: .82rem;
-  line-height: 1.4;
-  color: var(--ink-3);
-}
-
-.hero h1 {
-  margin: .9rem 0 0 -.03em;
-  font-family: var(--serif);
-  font-weight: 420;
-  font-size: clamp(2.25rem, 11.4vw, 7.6rem);
-  line-height: .9;
-  letter-spacing: -.045em;
-}
-
-/* Chaque ligne du titre monte depuis un bloc qui la masque (voir « Apparitions ») */
-.ligne {
-  display: block;
-  overflow: hidden;
-  padding: .09em .04em .16em;
-  margin: 0 -.04em -.16em;
-}
-
-.ligne__in {
-  display: block;
-}
-
-/* La prise et son état : au-dessus du titre sur petit écran (texte à gauche, prise à droite) */
-.etat {
-  order: -1;
-  display: flex;
-  flex-direction: row-reverse;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  margin: 0 calc((var(--jack-w) + .85rem) * -1) 1.1rem 0;
-}
-
-.jack {
-  position: relative;
-  z-index: 1;
-  width: var(--jack-w);
-  height: auto;
-  flex-shrink: 0;
-  overflow: visible;
-  --jack-led: var(--led);
-}
-
-.etat__texte {
-  padding-top: .2rem;
-}
-
-.etat__titre {
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--ink);
-}
-
-.etat__detail {
-  margin-top: .3rem;
-  font-family: var(--mono);
-  font-size: .82rem;
-  line-height: 1.4;
-  color: var(--ink-2);
-}
-
-/* Le fil : deux bords d'une boîte (droite et bas) et un coin arrondi font un câble en « L ».
-   Il part sous la prise, descend, tourne et file vers la gauche. */
-.fil {
-  position: absolute;
-  z-index: 0;
-  /* 85 % de la hauteur de la prise : le câble sort de sa gaine orange, sans trou */
-  top: calc(var(--jack-w) * 1.85);
-  /* Centré sous la prise : (largeur de la prise − épaisseur du câble) ÷ 2 */
-  right: calc((var(--jack-w) - 5px) / 2);
-  bottom: -1.5rem;
-  left: -.35rem;
-  border: solid var(--wire);
-  border-width: 0 5px 5px 0;
-  border-bottom-right-radius: 30px;
-  filter: drop-shadow(1.5px 3px 0 rgba(21, 24, 27, .16));
-  pointer-events: none;
-}
-
-/* Le bout du fil : un point et son halo, posés sur l'extrémité gauche */
-.fil__bout,
-.fil__bout::after {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--wire);
-}
-
-.fil__bout {
-  left: -6px;
-  bottom: -9px;
-  width: 13px;
-  height: 13px;
-  box-shadow: 0 0 0 2.5px var(--paper);
-}
-
-.fil__bout::after {
-  content: '';
-  inset: -6px;
-  opacity: .2;
-  animation: halo 2.2s ease-in-out infinite;
-}
-
-@keyframes halo {
-  0%, 100% { transform: scale(.7); opacity: .26; }
-  50% { transform: scale(1.15); opacity: .1; }
-}
-
-.hero__bas {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem 3rem;
-  margin-top: clamp(3rem, 6vw, 4.25rem);
-}
-
-.hero__role {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.6rem, 3.3vw, 2.6rem);
+/* Grands titres en deux tons : le fait en noir, la suite en gris */
+.titre {
+  font-size: clamp(2rem, 4.1vw, 3.9rem);
   line-height: 1.08;
-  letter-spacing: -.02em;
-  color: var(--ink);
+  letter-spacing: -.044em;
 }
 
-.lead {
-  max-width: 54ch;
-  font-size: clamp(1.03rem, 1.3vw, 1.16rem);
-}
+.suite-titre { color: var(--gris); }
+.phrase .suite-titre { display: block; }
 
-/* Informations secondaires : version, licence… en mono, séparées par un point médian */
-.hero__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem 1.25rem;
-  margin-top: 1.25rem;
-  font-family: var(--mono);
-  font-size: .82rem;
-  color: var(--ink-3);
-}
-
-.hero__meta li {
+/* 3. BOUTONS ---------------------------------------------------------------
+   Le fond est un calque à part (.btn-fond) : lui seul se déforme, le bouton garde sa place.
+   --x et --y (position du reflet) viennent de commandes.js. */
+.btn {
+  --h: 3.375rem;
+  --fond: var(--encre);
+  --mot: #fff;
+  --reflet: rgba(255, 255, 255, .5);
+  --dx: 0;
+  --dy: 0;
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
+  justify-content: center;
+  height: var(--h);
+  padding: 0 1.65rem;
+  border-radius: 99px;
+  color: var(--mot);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.015em;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  touch-action: manipulation;
 }
 
-/* Une pastille de câble devant chaque information (lisible même quand la liste passe à la ligne) */
-.hero__meta li::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--wire);
+.btn:focus-visible { border-radius: 99px; }
+.btn--sm { --h: 2.75rem; padding: 0 1.2rem; font-size: 1rem; }
+.btn--secondary { --fond: #ECECF0; --mot: var(--encre); --reflet: rgba(255, 255, 255, .95); }
+.btn--blanc { --fond: #fff; --mot: var(--encre); --reflet: rgba(29, 29, 31, .13); }
+.btn--clair { --fond: rgba(255, 255, 255, .14); --reflet: rgba(255, 255, 255, .34); }
+
+.btn-fond {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--fond);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+  transition: background .26s, box-shadow .26s;
 }
 
-/* 6. DESSINS SVG (prise et port, définis une fois dans index.html) ----------
-   Les couleurs passent par des variables : un même dessin peut ainsi changer
-   d'état (voyant allumé, survol) ou de fond (panneau sombre). */
-.jack-house { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
-.jack-hole { fill: var(--ink); opacity: .14; }
-.jack-led-off { fill: transparent; stroke: var(--ink); stroke-width: 1.2; stroke-opacity: .45; }
-.jack-led { fill: var(--jack-led); }
-.jack-plug { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
-.jack-pins { fill: none; stroke: #B98A1F; stroke-width: 1.1; stroke-linecap: round; }
-.jack-tab { fill: none; stroke: var(--ink); stroke-width: 1.2; opacity: .55; }
-.jack-boot { fill: var(--wire); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
-.jack-ribs { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; opacity: .4; }
-
-/* Le voyant de lien respire doucement (couleur déclarée pour pouvoir être animée) */
-@property --jack-led {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #128A49;
-}
-
-.jack {
-  animation: led 2.6s ease-in-out infinite;
-}
-
-@keyframes led {
-  0%, 100% { --jack-led: #128A49; }
-  50% { --jack-led: #1FC46B; }
-}
-
-.port-house { fill: var(--port-house, var(--sheet)); stroke: var(--port-stroke, var(--ink)); stroke-width: 1.5; }
-.port-hole { fill: var(--port-fill, var(--ink)); transition: fill .25s; }
-.port-pins { fill: none; stroke: #C99A2A; stroke-width: 1.3; stroke-linecap: round; }
-.port-led { fill: var(--port-led, rgba(21, 24, 27, .14)); transition: fill .4s; }
-
-/* 7. ONGLETS : LES PORTS DU PANNEAU DE BRASSAGE -----------------------------
-   Trois ports, trois outils. Le voyant du port ouvert passe à l'orange et un tronçon
-   de câble glisse sous lui. Tout est en CSS : app.js ne change que aria-selected. */
-.panel__label {
-  padding-top: .85rem;
-  border-top: 1px solid var(--ink);
-  font-family: var(--mono);
-  font-size: .8rem;
-  color: var(--ink-3);
-}
-
-.tabs {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: .35rem;
-  border-bottom: 1px solid var(--line);
-}
-
-/* Le repère : un tronçon de câble sous le port ouvert. translateX(100 %) = une colonne plus loin. */
-.tabs::after {
+/* Le reflet qui suit la souris */
+.btn-fond::before {
   content: '';
   position: absolute;
   left: 0;
-  bottom: -2px;
-  width: calc(100% / 3);
-  height: 3px;
-  border-radius: 3px;
-  background: var(--wire);
-  pointer-events: none;
-  transition: transform .5s var(--ease);
+  top: 0;
+  width: 11rem;
+  height: 11rem;
+  margin: -5.5rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--reflet), transparent);
+  translate: var(--x, 50%) var(--y, 0);
+  opacity: 0;
+  transition: opacity .32s;
 }
 
-.tabs:has(#tab-vlsm[aria-selected="true"])::after {
-  transform: translateX(100%);
-}
-
-.tabs:has(#tab-cisco[aria-selected="true"])::after {
-  transform: translateX(200%);
-}
-
-.tab {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas:
-    "ico num"
-    "nom nom";
-  align-content: start;
-  align-items: center;
-  gap: .45rem .5rem;
-  min-height: 4.75rem;
-  padding: .8rem .3rem .9rem 0;
-  text-align: left;
-  color: var(--ink-2);
-  transition: color .2s;
-}
-
-.tab + .tab {
-  padding-left: .5rem;
-  border-left: 1px solid var(--line-soft);
-}
-
-.tab__port {
-  grid-area: ico;
-  width: 28px;
-  height: auto;
-  overflow: visible;
-  transition: transform .35s var(--ease);
-}
-
-.tab__num {
-  grid-area: num;
-  font-family: var(--mono);
-  font-size: .72rem;
-  line-height: 1.1;
-  color: var(--ink-3);
-  transition: color .2s;
-}
-
-.tab__nom {
-  grid-area: nom;
-  font-size: .8rem;
-  font-weight: 600;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-/* Port ouvert : voyant orange, texte à l'encre */
-.tab[aria-selected="true"] {
-  color: var(--ink);
-  --port-led: var(--wire);
-}
-
-.tab[aria-selected="true"] .tab__num {
-  color: var(--wire-deep);
-}
-
-.tab:active {
-  --port-fill: var(--wire);
-}
-
-.tab:focus-visible {
-  outline-offset: -3px;
-}
-
-/* Navigateur sans :has() : pas de repère glissant, le port ouvert porte lui-même le trait */
-@supports not selector(:has(*)) {
-  .tabs::after {
-    display: none;
-  }
-
-  .tab[aria-selected="true"] {
-    box-shadow: inset 0 -3px 0 var(--wire);
-  }
-}
-
-/* 8. LA FEUILLE DE TRAVAIL ET LES EXEMPLES ----------------------------------
-   Chaque outil est une feuille claire posée sur le papier. */
-.panel {
-  padding-bottom: clamp(3rem, 7vw, 6rem);
-}
-
-.tabpanel {
-  margin-top: clamp(1.25rem, 3vw, 2.25rem);
-  padding: var(--sheet-pad);
-  border: 1px solid var(--line-soft);
-  border-radius: var(--r-md);
-  background: var(--sheet);
-  box-shadow: var(--shadow-sheet);
-}
-
-.noscript {
-  margin-bottom: 1.5rem;
-  padding: 1rem 1.25rem;
-  border-left: 3px solid var(--wire);
-  border-radius: 0 var(--r-sm) var(--r-sm) 0;
-  background: var(--sheet);
-  color: var(--ink);
-}
-
-.exemples {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem;
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-}
-
-.exemples__titre {
-  margin-right: .25rem;
-  font-family: var(--mono);
-  font-size: .8rem;
-  color: var(--ink-3);
-}
-
-.pill {
+.btn-mot,
+.btn-fait {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  gap: .55rem;
+}
+
+.btn-ic { display: block; width: 1.2rem; height: 1.2rem; overflow: hidden; }
+
+.btn:disabled { cursor: not-allowed; color: var(--doux); }
+.btn:disabled .btn-fond { background: none; box-shadow: inset 0 0 0 1px var(--trait); }
+
+/* L'icône sort d'un côté et rentre de l'autre, dans son propre sens */
+.btn[data-icone="bas"] { --dy: 130%; }
+.btn[data-icone="droite"] { --dx: 130%; }
+.btn[data-icone="sortie"] { --dx: 130%; --dy: -130%; }
+.btn[data-icone="code"],
+.btn[data-icone="copie"] { --dy: -130%; }
+
+@keyframes passage {
+  38% { transform: translate(var(--dx), var(--dy)); opacity: 1; }
+  38.1% { opacity: 0; }
+  39% { transform: translate(calc(-1 * var(--dx)), calc(-1 * var(--dy))); opacity: 0; }
+  39.1% { opacity: 1; }
+}
+
+/* Action réussie (« Copié », « Téléchargé ») : la pilule se referme en cercle, un anneau se trace,
+   la coche apparaît, la pilule se rouvre. .is-copied est posée par app.js, .est-fait par commandes.js. */
+.btn-anneau {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--h) - .35rem);
+  height: calc(var(--h) - .35rem);
+  translate: -50% -50%;
+  rotate: -90deg;
+  opacity: 0;
+}
+
+.btn-anneau circle { stroke-dasharray: 100; stroke-dashoffset: 100; }
+
+.btn-fait {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  opacity: 0;
+}
+
+.btn-fait .ic { stroke-width: 2.4; }
+
+.btn:is(.is-copied, .est-fait) .btn-mot { opacity: 0; }
+.btn:is(.is-copied, .est-fait) .btn-fait { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-mot { transition: opacity .22s; }
+  .btn:is(.is-copied, .est-fait) .btn-fond { animation: refermer 1.35s var(--ressort-doux); }
+  .btn:is(.is-copied, .est-fait) .btn-anneau { animation: montrer-anneau .85s linear; }
+  .btn:is(.is-copied, .est-fait) .btn-anneau circle { animation: tracer .5s .2s cubic-bezier(.5, 0, .2, 1) both; }
+  .btn:is(.is-copied, .est-fait) .btn-fait { animation: coche .5s .8s var(--ressort) both; }
+}
+
+@keyframes refermer {
+  0%, 100% { inset: 0; }
+  22%, 62% { inset: 0 calc(50% - var(--h) / 2); }
+}
+@keyframes montrer-anneau { 0%, 100% { opacity: 0; } 12%, 88% { opacity: 1; } }
+@keyframes tracer { to { stroke-dashoffset: 0; } }
+@keyframes coche { from { opacity: 0; scale: .6; } }
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) .btn-fond::before { opacity: 1; }
+  .btn:hover .btn-ic .ic { animation: passage .62s var(--ressort-doux); }
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* 4. BARRE -----------------------------------------------------------------
+   Invisible en haut de page ; dès qu'on défile, elle se resserre en capsule de verre. */
+.barre {
+  position: fixed;
+  z-index: 50;
+  inset: .75rem 0 auto;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.capsule {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 2 * var(--marge) + 2.5rem);
+  max-width: 100%;
+  height: 3.5rem;
+  padding: 0 .6rem 0 1.35rem;
+  border-radius: 1.75rem;
+  pointer-events: auto;
+  transition: width .76s var(--ressort-doux), color .3s;
+}
+
+.capsule::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .6));
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, .4), 0 0 0 .5px rgba(0, 0, 0, .07), 0 14px 40px -14px rgba(0, 0, 0, .26);
+  opacity: 0;
+  transition: opacity .32s, background .32s, box-shadow .32s;
+}
+
+.est-decollee .capsule { width: min(100% - 1.5rem, 34rem); }
+.est-decollee .capsule::before { opacity: 1; }
+
+/* Au-dessus du verre vert, la barre passe en clair */
+.est-sombre .capsule { color: #fff; }
+.est-sombre .capsule::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .1));
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 0 0 1px rgba(255, 255, 255, .14), 0 14px 40px -14px rgba(0, 0, 0, .4);
+}
+
+.marque {
+  position: relative;
+  padding-block: .7rem;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.liens { position: relative; display: flex; }
+
+.liens a {
+  display: flex;
+  align-items: center;
   min-height: 2.75rem;
-  padding: .35rem 1.05rem;
-  border: 1px solid var(--field-line);
-  border-radius: 999px;
-  font-size: .9rem;
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--ink);
-  text-align: left;
-  transition: background-color .25s, color .25s, border-color .25s, transform .15s;
+  padding: 0 .95rem;
+  border-radius: 99px;
+  font-size: .9688rem;
+  text-decoration: none;
+  transition: background .25s;
 }
 
-.pill:active {
-  transform: translateY(1px) scale(.985);
+@media (hover: hover) {
+  .liens a:hover { background: rgba(120, 120, 128, .16); }
+  .est-sombre .liens a:hover { background: rgba(255, 255, 255, .18); }
 }
 
-/* 9. FORMULAIRES ------------------------------------------------------------ */
-.form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 2.25rem);
-}
+.est-sombre :focus-visible,
+.fin :focus-visible { outline-color: #fff; }
 
-.field {
+/* 5. ACCUEIL, GOUTTE -------------------------------------------------------
+   Sans animation, tout est simplement empilé. La classe « anime » (boot.js) ajoute la traversée :
+   --zoom est la distance pendant laquelle on entre dans la goutte, --mots celle où la phrase
+   s'éclaire. scene.js lit ces hauteurs dans la page. */
+.entree { position: relative; z-index: 2; background: #fff; }
+.scene { position: relative; overflow: clip; }
+
+.scene-nom {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 6rem var(--marge) 3rem;
+  text-align: center;
+}
+
+.nom { width: min(100%, 290svh); height: auto; overflow: visible; fill: var(--encre); }
+.nom-pile { display: none; width: min(100%, 90svh); }
+
+.scene-bas { margin-top: clamp(1.75rem, 3.4vw, 3.25rem); }
+.scene-bas .actions { justify-content: center; margin-top: clamp(1.75rem, 2.8vw, 2.5rem); }
+
+.metier {
+  color: var(--doux);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.3vw, 2.125rem);
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+/* L'intérieur de la goutte */
+.lentille {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--verre);
+  color: #fff;
+}
+
+/* Le reflet d'une fenêtre, en haut à gauche du verre */
+.lentille::before {
+  content: '';
+  position: absolute;
+  left: -4vw;
+  top: -5vw;
+  width: 46vw;
+  height: 12vw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .34), rgba(255, 255, 255, .1) 55%, transparent);
+  rotate: -34deg;
+  pointer-events: none;
+}
+
+.manifeste {
+  position: relative;
+  font-weight: 600;
+  font-size: clamp(2.1rem, 5.3vw, 5.25rem);
+  line-height: 1.1;
+  letter-spacing: -.042em;
+  text-wrap: balance;
+}
+
+.anime .entree { --zoom: 85svh; --mots: 65svh; height: calc(200lvh + var(--zoom) + var(--mots)); }
+.anime .scene { position: sticky; top: 0; height: 100lvh; }
+.anime .scene-nom,
+.anime .lentille { position: absolute; inset: 0; }
+.anime .scene-nom { bottom: auto; }
+.anime .lentille { opacity: 0; pointer-events: none; }
+.anime .manifeste { opacity: 0; }
+
+/* Chaque mot s'allume de gauche à droite. --f : place de la lumière dans le mot, en lettres ; --c : largeur d'une lettre */
+.anime .manifeste span {
+  --f: 0;
+  background: linear-gradient(90deg, #fff calc((var(--f) - 8) * var(--c)), rgba(255, 255, 255, .86) calc((var(--f) - 4) * var(--c)), rgba(255, 255, 255, .3) calc(var(--f) * var(--c)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Arrivée : les lettres montent, puis la goutte tombe dans le « o » */
+.anime .nom { animation: nette .9s var(--sortie) backwards; }
+.anime .lettre { animation: poser 1.1s var(--sortie) backwards; }
+.anime .goutte { transform-box: fill-box; transform-origin: 50% 50%; animation: goutte 1s .86s var(--ressort) backwards; }
+.anime .scene-bas > * { animation: monter 1.1s .7s var(--sortie) backwards; }
+.anime .scene-bas > :last-child { animation-delay: .82s; }
+
+@keyframes nette { from { filter: blur(14px); } }
+@keyframes poser { from { opacity: 0; translate: 0 210px; } }
+@keyframes goutte { from { transform: translateY(-190%) scale(.35, .6); opacity: 0; } 22% { opacity: 1; } }
+@keyframes monter { from { opacity: 0; translate: 0 28px; filter: blur(8px); } }
+
+/* La feuille blanche qui passe par-dessus la goutte */
+.feuille {
+  position: relative;
+  z-index: 3;
+  padding-bottom: var(--rythme);
+  border-radius: var(--arrondi);
+  background: #fff;
+}
+
+.anime .feuille { margin-top: -100lvh; }
+
+/* 6. LE RÉSEAU DÉCOUPÉ -----------------------------------------------------
+   Le /24 du plan d'exemple. --n : adresses du morceau, --o : adresses avant lui, donc largeur = n / 256.
+   Trois réglages par morceau, de 0 à 1, pilotés par scene.js : --g et --d (fente ouverte à gauche
+   et à droite), --t (couleur visible). Ils valent 1 ici : sans script, le réseau est déjà découpé. */
+.decoupe-scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2.5rem, 8svh, 5.5rem);
+  min-height: 100svh;
+  padding-block: 6rem 3rem;
+}
+
+.anime .decoupe { height: 210svh; }
+.anime .decoupe-scene { position: sticky; top: 0; height: 100svh; min-height: 0; }
+
+.phrase {
+  font-size: clamp(2.6rem, 7.2vw, 7.25rem);
+  line-height: 1.02;
+  letter-spacing: -.05em;
+}
+
+.reseau { position: relative; }
+
+.reseau-nom {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  left: 2.2rem;
+  top: 0;
+  height: var(--bloc-h);
+  align-content: center;
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  letter-spacing: -.045em;
+  pointer-events: none;
+}
+
+.anime .reseau-nom { display: grid; }
+
+.reseau,
+.tranches { --bloc-h: clamp(9rem, 30svh, 19rem); }
+
+.tranches { display: flex; }
+
+.tranche {
+  --g: 1;
+  --d: 1;
+  --t: 1;
+  --f: 4px;              /* demi-largeur d'une fente */
+  --r: 1.15rem;          /* arrondi d'un bord coupé */
+  --re: 2.2rem;          /* arrondi du bord extérieur */
+  position: relative;
+  flex: var(--n) 0 0;
   min-width: 0;
 }
 
-.field > label,
-.besoins legend {
-  font-size: .95rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--ink);
+.tr-1 { --n: 128; --o: 0; --ton: var(--t0); }
+.tr-2 { --n: 64; --o: 128; --ton: var(--t1); }
+.tr-3 { --n: 32; --o: 192; --ton: var(--t2); }
+.tr-4 { --n: 4; --o: 224; --ton: var(--t3); }
+.tr-5 { --n: 28; --o: 228; --ton: var(--libre); }
+
+/* « -.6px » : fente fermée, les morceaux se chevauchent à peine et aucun trait ne se voit entre eux */
+.bloc {
+  position: relative;
+  display: block;
+  height: var(--bloc-h);
+  clip-path: inset(0 calc(var(--d) * var(--f) - .6px) 0 calc(var(--g) * var(--f) - .6px) round calc(var(--g) * var(--r)) calc(var(--d) * var(--r)) calc(var(--d) * var(--r)) calc(var(--g) * var(--r)));
 }
 
-.hint {
-  margin-top: .2rem;
-  font-size: .88rem;
-  line-height: 1.45;
-  color: var(--ink-3);
+.tr-1 .bloc { clip-path: inset(0 calc(var(--d) * var(--f) - .6px) 0 0 round var(--re) calc(var(--d) * var(--r)) calc(var(--d) * var(--r)) var(--re)); }
+.tr-5 .bloc { clip-path: inset(0 0 0 calc(var(--g) * var(--f) - .6px) round calc(var(--g) * var(--r)) var(--re) var(--re) calc(var(--g) * var(--r))); }
+
+/* Le verre du réseau entier, continu d'un morceau à l'autre */
+.matiere {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-100% * var(--o) / var(--n));
+  width: calc(100% * 256 / var(--n));
+  background: var(--verre);
+  /* Disparaît une fois le morceau coloré : aucun liseré sombre à ses bords */
+  opacity: calc((1 - var(--t)) * 40);
 }
+
+.ton {
+  position: absolute;
+  inset: 0 -1px;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--ton) 62%, #fff), var(--ton));
+  opacity: var(--t);
+}
+
+.prefixe {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.1rem;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 4.6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+  opacity: var(--t);
+}
+
+.tr-1 .prefixe { left: 2rem; }
+.tr-3 .prefixe { left: 1.2rem; font-size: clamp(1.5rem, 3.6vw, 4rem); }
+
+.etiquette {
+  display: block;
+  padding: 1.1rem 0 0 .35rem;
+  color: var(--doux);
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: var(--t);
+}
+
+.etiquette b { display: block; color: var(--encre); font-weight: 600; }
+/* Le lien WAN n'a que 4 adresses : trop étroit pour son texte. « Libre » se cale donc à droite. */
+.tr-5 .etiquette { padding-left: 0; text-align: right; }
+
+/* 7. OUTILS : ONGLETS ------------------------------------------------------
+   Une réglette, et une loupe de verre qui glisse sur l'outil ouvert (commandes.js la crée).
+   Sans elle, l'onglet ouvert a simplement un fond blanc. */
+.outils { min-height: 100svh; padding-top: var(--rythme); }
+
+.tabs {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  padding: 4px;
+  border-radius: 99px;
+  background: #ECECF0;
+}
+
+.tab {
+  position: relative;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 99px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tab[aria-selected="true"] { background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .1), 0 6px 16px -4px rgba(0, 0, 0, .2); }
+.tab:focus-visible { border-radius: 99px; outline-offset: 1px; z-index: 3; }
+
+.a-loupe .tab[aria-selected="true"] { background: none; box-shadow: none; }
+
+.loupe {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 0;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 6px -2px rgba(0, 0, 0, .12), 0 1px 3px rgba(0, 0, 0, .1), 0 6px 16px -4px rgba(0, 0, 0, .2);
+  pointer-events: none;
+}
+
+.loupe-mots { display: flex; width: max-content; height: 100%; }
+.loupe-mots > span { display: grid; place-items: center; padding: 0 1.5rem; font-weight: 500; white-space: pre; }
+
+.loupe-mot { font-style: normal; }
+
+.tabpanel { padding-top: clamp(2.25rem, 4.5vw, 4rem); }
+.tabpanel:focus-visible { outline: none; }
+
+.noscript { max-width: 44rem; margin-top: 2rem; color: var(--doux); }
+
+/* 8. FORMULAIRES ----------------------------------------------------------- */
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.25rem); }
+
+.exemples { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 2rem; }
+.exemples__titre { margin-right: .35rem; color: var(--doux); }
+
+.pill {
+  min-height: 2.75rem;
+  padding: .35rem 1.1rem;
+  border-radius: 99px;
+  background: var(--fond-doux);
+  text-align: left;
+  transition: background .25s, scale .4s var(--ressort);
+}
+
+.pill:active { scale: .96; }
+
+.field { display: flex; flex-direction: column; min-width: 0; }
+.field > label { font-weight: 600; line-height: 1.35; }
+
+.hint { margin-top: .2rem; color: var(--doux); font-size: .975rem; line-height: 1.45; }
 
 .input {
   width: 100%;
-  min-height: 3rem;
-  margin-top: .5rem;
-  padding: .6rem .9rem;
-  border: 1px solid var(--field-line);
-  border-radius: var(--r-sm);
+  min-height: 3.125rem;
+  margin-top: .55rem;
+  padding: .6rem 1rem;
+  border: 1px solid var(--gris);
+  border-radius: var(--rayon-champ);
   background: #fff;
-  /* 1rem au minimum : en dessous, iOS zoome dans le champ */
-  font-size: 1rem;
   line-height: 1.4;
-  color: var(--ink);
-  transition: border-color .2s, box-shadow .2s, background-color .2s;
-}
-
-/* Valeurs réseau (IP, masque, hostname, ports) : en mono, chiffres alignés */
-.input--mono {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
+  transition: border-color .2s, box-shadow .2s;
 }
 
 .input:focus-visible {
-  outline: 2px solid var(--wire-deep);
-  outline-offset: 2px;
-  border-color: var(--ink);
-  border-radius: var(--r-sm);
+  outline: none;
+  border-color: var(--encre);
+  border-radius: var(--rayon-champ);
+  box-shadow: 0 0 0 2px var(--encre);
 }
 
-.input:disabled {
-  cursor: not-allowed;
-  background: transparent;
-  border-style: dashed;
-}
+.input:disabled { cursor: not-allowed; border-color: var(--trait); background: var(--fond-doux); color: var(--doux); }
 
-/* Champ refusé : bord rouge épaissi (box-shadow) + message juste dessous */
-.input[aria-invalid="true"] {
-  border-color: var(--error);
-  box-shadow: 0 0 0 1px var(--error);
-}
+/* Champ refusé : bord rouge épaissi et message juste dessous */
+.input[aria-invalid="true"],
+.case[aria-invalid="true"] { border-color: var(--erreur); box-shadow: 0 0 0 1px var(--erreur); }
 
 .field-error {
   display: flex;
   align-items: flex-start;
-  gap: .45rem;
-  margin-top: .45rem;
-  font-size: .88rem;
+  gap: .5rem;
+  margin-top: .5rem;
+  color: var(--erreur);
+  font-size: .975rem;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--error);
 }
 
-/* Zone d'erreur vide : elle ne prend aucune place */
-.field-error:empty {
-  display: none;
-}
+.field-error:empty { display: none; }
 
-/* Un petit « ! » cerclé : l'erreur ne repose pas que sur la couleur */
+/* Un « ! » cerclé : l'erreur ne repose pas que sur la couleur */
 .field-error::before {
   content: '!';
   display: grid;
   place-items: center;
-  flex-shrink: 0;
-  width: 1.05rem;
-  height: 1.05rem;
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
   margin-top: .1rem;
   border-radius: 50%;
-  background: var(--error);
-  color: var(--sheet);
-  font-size: .72rem;
+  background: var(--erreur);
+  color: #fff;
+  font-size: .78rem;
   font-weight: 700;
   line-height: 1;
 }
 
-.form-error {
-  margin-top: .9rem;
-}
+.form-error { margin-top: .9rem; }
 
-/* Les champs principaux (adresse à analyser, réseau de départ) : plus grands, ils ouvrent l'outil */
-.form > .field {
-  max-width: 34rem;
-}
-
+/* Les deux champs qui ouvrent un outil : l'adresse, écrite en très grand */
 #ip-input,
 #vlsm-reseau {
-  min-height: 3.6rem;
-  padding: .7rem 1.1rem;
-  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  min-height: clamp(4.25rem, 7vw, 6.5rem);
+  margin-top: .9rem;
+  padding: 0 clamp(1.25rem, 2.6vw, 2.25rem);
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 4vw, 3.5rem);
+  letter-spacing: -.045em;
 }
 
-/* Sélecteur : apparence native retirée, chevron dessiné en CSS (aucune image) */
-.select {
-  position: relative;
-}
+/* Le bouton se pose dans la pilule de l'adresse, à droite, à partir de 48rem (voir « petits écrans ») */
+.form--ligne { position: relative; gap: 1.25rem; }
 
-.select .input {
-  -webkit-appearance: none;
-  appearance: none;
-  padding-right: 2.6rem;
-  cursor: pointer;
-}
+/* Sélecteur : apparence native retirée, chevron dessiné en CSS */
+.select { position: relative; }
+.select .input { -webkit-appearance: none; appearance: none; padding-right: 2.6rem; cursor: pointer; }
 
 .select::after {
   content: '';
   position: absolute;
-  right: 1.05rem;
-  top: calc(.5rem + 1.5rem);
-  width: .55rem;
-  height: .55rem;
-  border: solid var(--ink);
-  border-width: 0 1.5px 1.5px 0;
+  right: 1.2rem;
+  top: calc(.55rem + 1.5625rem);
+  width: .5rem;
+  height: .5rem;
+  border: solid var(--encre);
+  border-width: 0 2px 2px 0;
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
 }
 
-/* Case à cocher : un carré à l'encre, la coche est dessinée par clip-path */
-.option {
-  display: flex;
-  align-items: center;
-  gap: .7rem;
-  min-height: 2.75rem;
-}
-
-.option label {
-  font-size: .95rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--ink);
-  cursor: pointer;
-}
+/* Case à cocher : un interrupteur */
+.option { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; }
+.option label { font-weight: 500; line-height: 1.35; cursor: pointer; }
 
 .case {
   -webkit-appearance: none;
   appearance: none;
-  display: grid;
-  place-content: center;
-  flex-shrink: 0;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 5px;
-  background: #fff;
+  position: relative;
+  flex: none;
+  width: 3.1rem;
+  height: 1.9rem;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  background: var(--gris);
   cursor: pointer;
-  transition: background-color .2s;
+  transition: background .3s;
 }
 
 .case::before {
   content: '';
-  width: .82rem;
-  height: .82rem;
-  background: var(--paper);
-  clip-path: polygon(14% 50%, 2% 63%, 38% 96%, 100% 22%, 87% 10%, 37% 69%);
-  transform: scale(0);
-  transition: transform .25s var(--ease);
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: calc(1.9rem - 6px);
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+  transition: translate .5s var(--ressort), width .3s;
 }
 
-.case:checked {
-  background: var(--ink);
-}
+.case:checked { background: #17664F; }
+.case:checked::before { translate: 1.2rem 0; }
+.case:focus-visible { border-radius: 99px; }
 
-.case:checked::before {
-  transform: scale(1);
-}
-
-.case[aria-invalid="true"] {
-  border-color: var(--error);
-  box-shadow: 0 0 0 1px var(--error);
-}
-
-/* Groupes de réglages : un filet à l'encre, puis le nom du groupe en italique (comme les domaines du portfolio) */
+/* Groupes de réglages : le nom à gauche, les champs à droite dès que la place le permet */
 .groupe,
-.besoins {
-  min-width: 0;
-  border: 0;
-  border-top: 1px solid var(--ink);
-  padding-top: 1.1rem;
-}
+.besoins { min-width: 0; border: 0; }
 
-/* float : sort la légende du bord du fieldset, sinon elle couperait le filet du haut */
+/* float : sort la légende du bord du fieldset, comme un titre normal */
 .groupe legend,
 .besoins legend {
   float: left;
   width: 100%;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
-  line-height: 1.1;
-  letter-spacing: -.015em;
-}
-
-.groupe legend + *,
-.besoins legend + * {
-  clear: both;
-}
-
-.groupe > .hint,
-.besoins > .hint {
-  max-width: 72ch;
-  padding-top: .5rem;
-  font-size: .92rem;
-  color: var(--ink-2);
-}
-
-.grille {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem 1.5rem;
-  max-width: 56rem;
-  padding-top: 1.25rem;
-}
-
-/* --- Liste des besoins VLSM : une ligne numérotée par sous-réseau --- */
-.besoins__liste {
-  counter-reset: besoin;
-  max-width: 46rem;
-  margin: 1rem 0 1.1rem;
-  border-bottom: 1px solid var(--line-soft);
-}
-
-.besoin {
-  counter-increment: besoin;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "nom nom"
-    "hotes suppr";
-  align-items: start;
-  gap: .75rem;
-  padding: .9rem 0 1rem;
-  border-top: 1px solid var(--line-soft);
-}
-
-/* Numéro de la ligne (01, 02…) : décoratif, les libellés des champs disent déjà « du besoin 2 » */
-.besoin::before {
-  content: counter(besoin, decimal-leading-zero);
-  display: none;
-  grid-area: num;
-  padding-top: 2.45rem;
-  font-family: var(--mono);
-  font-size: .8rem;
-  color: var(--ink-3);
-}
-
-.besoin__nom { grid-area: nom; }
-.besoin__hotes { grid-area: hotes; }
-
-.besoin .field > label,
-.vlan__champs .field > label {
-  font-size: .82rem;
-  font-weight: 500;
-  line-height: 1.25rem;
-  color: var(--ink-2);
-}
-
-.besoin .input,
-.vlan__champs .input {
-  margin-top: .3rem;
-}
-
-.besoins__limite:empty {
-  display: none;
-}
-
-.besoins__limite {
-  margin-top: .7rem;
-  color: var(--ink-2);
-}
-
-/* 10. BOUTONS --------------------------------------------------------------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .6rem;
-  min-height: 3.1rem;
-  padding: .7rem 1.5rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  font-size: .97rem;
   font-weight: 600;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
   line-height: 1.2;
-  text-align: center;
-  text-decoration: none;
-  transition: background-color .25s, color .25s, border-color .25s, transform .15s;
-}
-
-.btn:active {
-  transform: translateY(1px) scale(.985);
-}
-
-.btn--primary {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.btn--secondary {
-  color: var(--ink);
-}
-
-.btn--sm {
-  min-height: 2.75rem;
-  padding: .5rem 1.1rem;
-  font-size: .9rem;
-}
-
-.btn .icon {
-  transition: transform .35s var(--ease);
-}
-
-.btn:disabled {
-  border-style: dashed;
-  border-color: var(--field-line);
-  color: var(--ink-3);
-  cursor: not-allowed;
-}
-
-/* Bouton rond (supprimer une ligne) : 44 px, la taille d'un doigt */
-.btn-icon {
-  grid-area: suppr;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  /* Aligné sur le champ voisin : hauteur du libellé (1.25rem) + son écart (.3rem) + demi-différence de hauteur */
-  margin-top: 1.675rem;
-  border: 1px solid var(--field-line);
-  border-radius: 50%;
-  color: var(--ink);
-  transition: background-color .25s, color .25s, border-color .25s, transform .15s;
-}
-
-.btn-icon:active {
-  transform: scale(.94);
-}
-
-.btn-icon:disabled {
-  border-style: dashed;
-  color: var(--ink-3);
-  cursor: not-allowed;
-}
-
-/* Copier : l'icône devient une coche pendant 2 secondes (classe posée par app.js) */
-.icon-check {
-  display: none;
-}
-
-.btn-copy.is-copied .icon-copy {
-  display: none;
-}
-
-.btn-copy.is-copied .icon-check {
-  display: block;
-  animation: coche .45s var(--ease);
-}
-
-.btn-copy.is-copied {
-  border-color: var(--ok);
-  color: var(--ok);
-}
-
-@keyframes coche {
-  from { transform: scale(.4) rotate(-20deg); opacity: 0; }
-}
-
-/* Survols : seulement sur les appareils qui ont un vrai pointeur (pas de survol « collé » au doigt) */
-@media (hover: hover) {
-  .brand:hover .brand__mono {
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .header-link:hover,
-  .btn--secondary:hover:not(:disabled),
-  .pill:hover,
-  .btn-icon:hover:not(:disabled) {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
-  }
-
-  .header-link:hover .icon {
-    transform: translate(2px, -2px);
-  }
-
-  .btn--primary:hover {
-    background: var(--wire-deep);
-    border-color: var(--wire-deep);
-  }
-
-  /* La flèche avance un peu : « envoyer vers… » */
-  .btn--primary:hover .icon {
-    transform: translateX(3px);
-  }
-
-  .btn-copy.is-copied:hover:not(:disabled) {
-    background: var(--ok);
-    border-color: var(--ok);
-    color: var(--sheet);
-  }
-
-  .tab:hover {
-    color: var(--ink);
-    --port-fill: var(--wire);
-  }
-
-  .tab:hover .tab__port {
-    transform: translateY(-2px);
-  }
-
-  .input:hover:not(:disabled):not(:focus-visible):not([aria-invalid="true"]) {
-    border-color: var(--ink);
-  }
-
-  .site-footer a:hover {
-    color: var(--wire-deep);
-  }
-}
-
-/* 11. RÉSULTATS (COMMUN AUX TROIS OUTILS) -----------------------------------
-   Un filet à l'encre ouvre le résultat ; ensuite, chaque bloc est séparé par un trait fin. */
-.results {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.75rem, 3.5vw, 2.75rem);
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  padding-top: clamp(1.25rem, 2.5vw, 2rem);
-  border-top: 1px solid var(--ink);
-}
-
-.results-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.1rem 2rem;
-}
-
-.results-head h2 {
-  font-family: var(--serif);
-  font-size: clamp(2.3rem, 5.4vw, 4rem);
-  line-height: .95;
   letter-spacing: -.035em;
 }
 
-/* Le rappel de ce qui a été calculé (adresse, réseau) : en mono, précédé d'un petit tronçon de câble */
-.results-sub {
-  display: flex;
-  align-items: baseline;
-  gap: .65rem;
-  margin-top: .8rem;
-  font-size: .92rem;
-  line-height: 1.45;
-  color: var(--ink-2);
-  overflow-wrap: anywhere;
-}
+.groupe legend + *,
+.besoins legend + * { clear: both; }
 
-.results-sub:empty {
-  display: none;
-}
+.groupe { padding-top: 2rem; border-top: 1px solid var(--trait); }
+.groupe > .hint { max-width: 48rem; padding-top: .35rem; }
 
-.results-sub::before {
-  content: '';
-  flex-shrink: 0;
-  width: 1.1rem;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--wire);
-  transform: translateY(-.28em);
-}
+.grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 60rem; padding-top: 1.35rem; }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-}
+/* Liste des besoins : une ligne par sous-réseau, chacune avec la couleur qu'elle aura dans le plan */
+.besoins__liste { display: grid; gap: .75rem; max-width: 52rem; margin: 1.35rem 0 1.35rem; }
 
-/* Chiffres clés : de grands chiffres serif sous un filet, séparés par des traits (comme les chiffres du portfolio) */
-.stats {
-  container-type: inline-size;
+.besoin {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
-}
-
-/* Dans le HTML le libellé (dt) précède la valeur (dd) ; à l'écran la valeur passe au-dessus */
-.stat {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: .35rem;
-  min-width: 0;
-  padding: .85rem .9rem 0 0;
-}
-
-.stat + .stat {
-  padding-left: 1rem;
-  border-left: 1px solid var(--line);
-}
-
-.stat__value {
-  font-family: var(--serif);
-  font-weight: 350;
-  /* cqi : la taille suit la largeur du bloc, « 16 777 214 » tient toujours dans sa colonne */
-  font-size: clamp(1.7rem, 6.1cqi, 4.4rem);
-  line-height: .95;
-  letter-spacing: -.04em;
-  font-variant-numeric: lining-nums tabular-nums;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.stat__label {
-  font-size: .86rem;
-  line-height: 1.35;
-  color: var(--ink-2);
-}
-
-/* Blocs de résultat : titre en italique, contenu dessous (ou à côté sur grand écran) */
-.card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: .9rem 2.5rem;
-  min-width: 0;
-  padding-top: clamp(1.1rem, 2vw, 1.5rem);
-  border-top: 1px solid var(--line);
-}
-
-.card > h3 {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
-  line-height: 1.1;
-  letter-spacing: -.015em;
-}
-
-/* IP en binaire : les bits réseau sont soulignés par le câble, les bits hôte par un trait gris */
-.binary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .7rem 1.1rem;
-  font-family: var(--mono);
-  font-size: clamp(1.05rem, 2.5vw, 1.6rem);
-  line-height: 1.3;
-  letter-spacing: .06em;
-  color: var(--ink);
-}
-
-.octet {
-  display: inline-flex;
-  white-space: nowrap;
-}
-
-.bits-reseau,
-.bits-hote {
-  padding-bottom: .3rem;
-  border-bottom: 3px solid var(--wire);
-}
-
-.bits-hote {
-  border-bottom-color: var(--line);
-  color: var(--ink-3);
-}
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem 1.5rem;
-  margin-top: .2rem;
-  font-size: .88rem;
-  color: var(--ink-2);
-}
-
-.legend__item {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-}
-
-.swatch {
-  width: 1.1rem;
-  height: 3px;
-  border-radius: 3px;
-}
-
-.swatch--reseau { background: var(--wire); }
-.swatch--hote { background: var(--field-line); }
-
-/* Tableaux : traits fins, en-têtes discrets, valeurs réseau en mono */
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: .94rem;
-  line-height: 1.45;
-}
-
-.data-table th,
-.data-table td {
-  padding: .7rem 1rem .7rem 0;
-  border-bottom: 1px solid var(--line-soft);
-  text-align: left;
-  vertical-align: top;
-}
-
-.data-table th:last-child,
-.data-table td:last-child {
-  padding-right: 0;
-}
-
-.data-table thead th {
-  padding-top: 0;
-  border-bottom: 1px solid var(--ink);
-  font-size: .82rem;
-  font-weight: 500;
-  color: var(--ink-2);
-  vertical-align: bottom;
-}
-
-.data-table tbody th {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.data-table tbody tr:last-child > * {
-  border-bottom: 0;
-}
-
-.data-table .mono {
-  font-size: .88rem;
-  color: var(--ink);
-}
-
-.data-table .num {
-  color: var(--ink);
-}
-
-/* Tableau « champ : valeur » de l'analyse d'adresse */
-.table-kv tbody th {
-  width: 46%;
-  font-weight: 500;
-  color: var(--ink-2);
-}
-
-.table-kv td {
-  overflow-wrap: anywhere;
-}
-
-/* 12. PLAN VLSM -------------------------------------------------------------
-   La barre de répartition : le réseau de départ vu comme un câble découpé en tronçons. */
-.barre {
-  width: 100%;
-  height: 46px;
-}
-
-/* « fill » colore un rectangle SVG, « background » la pastille de la légende (même classe pour les deux).
-   Quatre teintes qui alternent : deux tronçons voisins ne se confondent jamais (3:1 au moins sur la feuille). */
-.seg-0 { fill: var(--ink); background: var(--ink); }
-.seg-1 { fill: var(--wire); background: var(--wire); }
-.seg-2 { fill: var(--ink-3); background: var(--ink-3); }
-.seg-3 { fill: #8E928B; background: #8E928B; }
-
-/* Un filet clair sépare les tronçons */
-.segment {
-  stroke: var(--sheet);
-  stroke-width: 2;
-}
-
-/* Espace libre : motif hachuré défini dans le SVG (<pattern id="hachures">) */
-.segment--libre {
-  fill: url(#hachures);
-}
-
-.hachures__fond {
-  fill: var(--sheet);
-}
-
-.hachures__trait {
-  fill: rgba(21, 24, 27, .3);
-}
-
-.legende-barre {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem 1.5rem;
-  font-family: var(--mono);
-  font-size: .82rem;
-  line-height: 1.45;
-  color: var(--ink-2);
-}
-
-.legende-barre li {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-}
-
-.pastille {
-  flex-shrink: 0;
-  width: .8rem;
-  height: .8rem;
-  border-radius: 2px;
-}
-
-.pastille--libre {
-  border: 1px solid var(--field-line);
-  background: repeating-linear-gradient(45deg, rgba(21, 24, 27, .3) 0 1.5px, var(--sheet) 1.5px 4px);
-}
-
-/* Zone du tableau d'adressage : filet de sécurité, défilement interne plutôt que débordement de la page */
-.table-zone {
-  container-type: inline-size;
-  min-width: 0;
-  overflow-x: auto;
-}
-
-/* Une adresse ne se coupe jamais en deux ; la plage se replie proprement au tiret */
-.plage__ip {
-  white-space: nowrap;
-}
-
-.table-cards td.mono,
-.table-cards td.num {
-  white-space: nowrap;
-}
-
-.table-cards td.mono:has(.plage__ip) {
-  white-space: normal;
-}
-
-/* Espace libre : la phrase, puis les blocs réutilisables en étiquettes pointillées (pointillé = non attribué) */
-.free {
-  max-width: 60ch;
-  color: var(--ink-2);
-}
-
-.blocs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-}
-
-.blocs:empty {
-  display: none;
-}
-
-.blocs li {
-  padding: .3rem .75rem;
-  border: 1px dashed var(--field-line);
-  border-radius: var(--r-sm);
-  font-family: var(--mono);
-  font-size: .88rem;
-  color: var(--ink);
-}
-
-/* La suite logique : envoyer le plan au générateur Cisco */
-.suite {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .9rem 1.5rem;
-  padding-top: clamp(1.25rem, 2.5vw, 2rem);
-  border-top: 1px solid var(--ink);
-}
-
-.suite .hint {
-  margin-top: 0;
-  max-width: 44ch;
-}
-
-/* 13. GÉNÉRATEUR CISCO ------------------------------------------------------ */
-/* Aucun plan reçu : un port débranché (voyant éteint) et l'explication */
-.vide {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.1rem;
-  max-width: 44rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px dashed var(--field-line);
-  border-radius: var(--r-md);
-}
-
-.vide__port {
-  width: 44px;
-  height: auto;
-}
-
-.vide p {
-  font-family: var(--serif);
-  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
-  line-height: 1.3;
-  letter-spacing: -.01em;
-  color: var(--ink);
-}
-
-/* Rappel du plan reçu, en tête du formulaire */
-#cisco-plan {
-  margin-top: 0;
-  color: var(--ink);
-}
-
-/* Une ligne par sous-réseau du plan */
-.vlans {
-  margin-top: 1rem;
-}
-
-.vlan {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: .9rem 2rem;
-  padding: 1.1rem 0 1.25rem;
-  border-top: 1px solid var(--line-soft);
-}
-
-.vlan:last-child {
-  padding-bottom: .25rem;
-}
-
-.vlan__titre {
-  font-family: var(--serif);
-  font-size: 1.45rem;
-  line-height: 1.15;
-  letter-spacing: -.02em;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
-
-.vlan__info {
-  margin-top: .3rem;
-  font-size: .84rem;
-  line-height: 1.45;
-  color: var(--ink-2);
-  overflow-wrap: anywhere;
-}
-
-.vlan__tete .option {
-  margin-top: .45rem;
-}
-
-.vlan__champs {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: .75rem;
-  transition: opacity .3s;
-}
-
-/* Sous-réseau décoché : ses champs sont désactivés et s'estompent */
-.vlan.is-off .vlan__champs {
-  opacity: .55;
-}
-
-.vlan.is-off .vlan__titre {
-  color: var(--ink-2);
-}
-
-/* Avertissement de sécurité : un liseré de câble, pas de fond criard */
-.avertissement {
-  display: flex;
-  align-items: flex-start;
-  gap: .9rem;
-  max-width: 62rem;
-  padding: 1rem 1.25rem;
-  border-left: 3px solid var(--wire);
-  border-radius: 0 var(--r-sm) var(--r-sm) 0;
-  background: var(--paper);
-}
-
-.avertissement p {
-  color: var(--ink);
-}
-
-.avertissement__icone {
-  width: 1.3rem;
-  height: 1.3rem;
-  margin-top: .15rem;
-  color: var(--wire-deep);
-}
-
-.avertissement code {
-  padding: .08rem .35rem;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--sheet);
-  white-space: nowrap;
-}
-
-/* 14. CONFIGURATIONS : LE SEUL PANNEAU SOMBRE -------------------------------
-   Comme le bloc Contact du portfolio : l'encre devient le fond, le papier devient le texte.
-   Ce n'est pas un faux terminal : rien ne clignote, on lit et on copie. */
-.config {
-  gap: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-md);
-  background: var(--ink);
-  color: var(--paper);
-  box-shadow: 0 30px 60px -34px rgba(21, 24, 27, .6);
-  overflow: hidden;
-  /* Le port du titre, redessiné pour un fond sombre : voyant vert vif = configuration prête */
-  --port-house: #23282C;
-  --port-stroke: rgba(236, 237, 232, .55);
-  --port-fill: #0B0D0F;
-  --port-led: var(--led-bright);
-}
-
-.config__tete {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .9rem 1rem;
-  padding: 1.1rem clamp(1rem, 2.5vw, 1.6rem);
-  border-bottom: 1px solid var(--paper-line);
-}
-
-.config__port {
-  width: 34px;
-  height: auto;
-  flex-shrink: 0;
-}
-
-.config__tete h3 {
-  flex: 1 1 10rem;
-  min-width: 0;
-  font-family: var(--serif);
-  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
-  line-height: 1.1;
-  letter-spacing: -.02em;
-  color: var(--paper);
-  overflow-wrap: anywhere;
-}
-
-.config .btn--secondary {
-  border-color: rgba(236, 237, 232, .5);
-  color: var(--paper);
-}
-
-.config .btn-copy.is-copied {
-  border-color: var(--led-bright);
-  color: var(--led-bright);
-}
-
-.config :focus-visible {
-  outline-color: var(--wire);
-}
-
-@media (hover: hover) {
-  .config .btn--secondary:hover:not(:disabled) {
-    background: var(--paper);
-    border-color: var(--paper);
-    color: var(--ink);
-  }
-
-  .config .btn-copy.is-copied:hover:not(:disabled) {
-    background: var(--led-bright);
-    border-color: var(--led-bright);
-    color: var(--ink);
-  }
-}
-
-/* Le texte de la configuration : mono, interligne large, lignes jamais repliées
-   (une commande = une ligne). La zone défile sur elle-même, pas la page. */
-.config__texte {
-  max-height: min(34rem, 72vh);
-  padding: 1.15rem clamp(1rem, 2.5vw, 1.6rem) 1.4rem;
-  overflow: auto;
-  font-family: var(--mono);
-  font-size: .86rem;
-  line-height: 1.7;
-  color: var(--paper);
-  white-space: pre;
-  tab-size: 2;
-  scrollbar-color: rgba(236, 237, 232, .45) transparent;
-}
-
-.config__texte::selection {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.config__texte:focus-visible {
-  outline-offset: -4px;
-  border-radius: var(--r-sm);
-}
-
-/* 15. PIED DE PAGE ET PAGE 404 ---------------------------------------------- */
-.site-footer {
-  padding: 1.25rem 0 2.5rem;
-}
-
-.site-footer__inner {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .25rem 2rem;
-  padding-top: 1.1rem;
-}
-
-/* Le filet du pied de page s'arrête aux marges du contenu, comme tous les autres */
-.site-footer__inner::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: var(--gutter);
-  right: var(--gutter);
-  height: 1px;
-  background: var(--line);
-}
-
-.site-footer p {
-  font-size: .92rem;
-  color: var(--ink-2);
-}
-
-.site-footer__liens {
-  display: flex;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 9rem) auto;
+  align-items: start;
   gap: .6rem;
 }
 
-.site-footer a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+.besoin .field > label { color: var(--doux); font-size: .975rem; font-weight: 400; line-height: 1.5rem; }
+.besoin .input { margin-top: .2rem; }
+
+/* Une seule fois « Nom » et « Hôtes », au-dessus de la première ligne ; ailleurs, seuls les lecteurs d'écran les lisent */
+.besoin:not(:first-child) .field > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.besoin:not(:first-child) .input,
+.besoin:not(:first-child) .btn-icon { margin-top: 0; }
+
+.besoins__limite { margin-top: .7rem; }
+.besoins__limite:empty { display: none; }
+
+.btn-icon {
+  display: grid;
+  place-items: center;
+  width: 3.125rem;
+  height: 3.125rem;
+  margin-top: 1.7rem;
+  border-radius: 50%;
+  color: var(--doux);
+  transition: background .25s, color .25s;
+}
+
+.btn-icon .ic { transition: rotate .5s var(--ressort); }
+.btn-icon:focus-visible { border-radius: 50%; }
+.btn-icon:disabled { cursor: not-allowed; color: var(--trait); }
+
+@media (hover: hover) {
+  .pill:hover { background: #E8E8ED; }
+  .input:hover:not(:disabled, :focus-visible, [aria-invalid="true"]) { border-color: var(--encre); }
+  .btn-icon:hover:not(:disabled) { background: var(--fond-doux); color: var(--encre); }
+  .btn-icon:hover:not(:disabled) .ic { rotate: 90deg; }
+}
+
+/* 9. RÉSULTATS (COMMUN AUX TROIS OUTILS) ----------------------------------- */
+.results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3rem, 6vw, 5.5rem);
+  margin-top: clamp(3.5rem, 7vw, 6.5rem);
+  scroll-margin-top: 6.5rem;
+}
+
+.results-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.35rem 2rem; }
+
+.results-head h2 { font-size: clamp(2rem, 4.1vw, 3.9rem); line-height: 1.08; letter-spacing: -.044em; }
+
+.results-sub { margin-top: .45rem; color: var(--doux); font-weight: 500; font-size: clamp(1.1rem, 1.6vw, 1.375rem); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.results-sub:empty { display: none; }
+
+/* Chiffres clés : très grands, sans boîte */
+.stats { container-type: inline-size; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.5rem 2rem; }
+
+/* Dans le HTML le libellé précède la valeur ; à l'écran la valeur passe au-dessus */
+.stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .5rem; min-width: 0; }
+
+.stat__value {
   font-weight: 600;
-  color: var(--ink);
-  text-underline-offset: .25em;
-  transition: color .2s;
+  /* cqi : la taille suit la largeur du bloc, « 16 777 214 » tient toujours */
+  font-size: clamp(2rem, 8cqi, 7.5rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+  white-space: nowrap;
 }
 
-/* Page 404 : pas de prise, le fil n'est qu'un trait sous le titre ; puis une petite feuille, un message, un bouton */
-.hero--court .hero__haut {
+.stat__label { color: var(--doux); font-weight: 500; }
+
+.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.35rem 2.5rem; min-width: 0; }
+.card > h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.2; letter-spacing: -.035em; }
+
+/* IP en binaire : la partie réseau est posée sur la couleur du premier sous-réseau */
+.binary {
   display: flex;
-  padding-right: 0;
+  flex-wrap: wrap;
+  gap: .6rem clamp(.6rem, 1.4vw, 1.4rem);
+  font-family: var(--mono);
+  font-size: clamp(1.15rem, 2.75vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: 0;
 }
 
-.hero--court .fil {
-  top: auto;
-  right: 0;
-  height: 0;
-  max-width: 28rem;
-  border-width: 0 0 5px;
-  border-radius: 0;
-  animation: none;
+.octet { display: inline-flex; overflow: hidden; border-radius: .3em; white-space: nowrap; }
+.bits-reseau,
+.bits-hote { padding: .42em .22em; }
+.bits-reseau { background: var(--t0); }
+.bits-hote { background: var(--fond-doux); color: var(--doux); }
+
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; color: var(--doux); }
+.legend__item { display: inline-flex; align-items: center; gap: .55rem; }
+.swatch,
+.pastille { flex: none; width: .85rem; height: .85rem; border-radius: .3rem; }
+.swatch--reseau { background: var(--t0); }
+.swatch--hote { background: var(--trait); }
+
+.data-table { width: 100%; border-collapse: collapse; line-height: 1.45; }
+.data-table th,
+.data-table td { padding: .95rem 1.1rem .95rem 0; border-bottom: 1px solid var(--trait); text-align: left; vertical-align: top; }
+.data-table :is(th, td):last-child { padding-right: 0; }
+.data-table tbody tr:last-child > * { border-bottom: 0; }
+.data-table thead th { padding-top: 0; color: var(--doux); font-size: .975rem; font-weight: 500; vertical-align: bottom; }
+.data-table tbody th { font-weight: 600; }
+
+/* Détails d'une adresse : « champ : valeur » */
+.table-kv tbody th { width: 46%; color: var(--doux); font-weight: 400; }
+.table-kv td { font-weight: 500; overflow-wrap: anywhere; }
+
+/* 10. PLAN VLSM ------------------------------------------------------------
+   La barre reprend la scène du haut, avec le plan de l'utilisateur. */
+.barre-plan { width: 100%; height: clamp(5rem, 9vw, 8.5rem); }
+
+/* « fill » colore un rectangle SVG, « background » la pastille de la légende */
+.seg-0 { fill: var(--t0); background: var(--t0); }
+.seg-1 { fill: var(--t1); background: var(--t1); }
+.seg-2 { fill: var(--t2); background: var(--t2); }
+.seg-3 { fill: var(--t3); background: var(--t3); }
+
+/* Le contour blanc fait la fente ; rx arrondit chaque morceau */
+.segment { stroke: #fff; stroke-width: 4; rx: .8rem; }
+/* Beaucoup de sous-réseaux : les morceaux sont fins, la fente aussi */
+.barre-plan:has(.segment:nth-child(17)) .segment { stroke-width: 1; rx: .25rem; }
+
+.segment--libre { fill: url(#hachures); }
+.hachures__fond { fill: var(--fond-doux); }
+.hachures__trait { fill: #DCDCE2; }
+
+.legende-barre { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; color: var(--doux); }
+.legende-barre li { display: inline-flex; align-items: center; gap: .55rem; }
+.pastille--libre { background: repeating-linear-gradient(45deg, #C7C7CE 0 2px, var(--fond-doux) 2px 5px); }
+
+/* Tableau : la même couleur devant chaque nom */
+.table-cards tbody th { position: relative; padding-left: 1.5rem; }
+
+.table-cards tbody th::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  margin-top: .32em;
+  width: .85rem;
+  height: .85rem;
+  border-radius: .3rem;
+  background: var(--t3);
 }
 
-/* Page 404 (suite) */
-.panel--court {
-  max-width: 40rem;
-  margin-bottom: clamp(3rem, 7vw, 6rem);
-  padding: var(--sheet-pad);
-  border: 1px solid var(--line-soft);
-  border-radius: var(--r-md);
-  background: var(--sheet);
-  box-shadow: var(--shadow-sheet);
+.table-cards tbody tr:nth-child(4n + 1) th::before { background: var(--t0); }
+.table-cards tbody tr:nth-child(4n + 2) th::before { background: var(--t1); }
+.table-cards tbody tr:nth-child(4n + 3) th::before { background: var(--t2); }
+
+.table-zone { container-type: inline-size; min-width: 0; overflow-x: auto; }
+.plage__ip { white-space: nowrap; }
+.table-cards td.mono,
+.table-cards td.num { white-space: nowrap; }
+.table-cards td.mono:has(.plage__ip) { white-space: normal; }
+
+.free { max-width: 40rem; color: var(--doux); }
+.blocs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.blocs:empty { display: none; }
+.blocs li { padding: .5rem 1.1rem; border-radius: 99px; background: var(--fond-doux); font-weight: 500; }
+
+.suite { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.suite .hint { max-width: 26rem; margin-top: 0; }
+
+/* 11. GÉNÉRATEUR CISCO ----------------------------------------------------- */
+/* Aucun plan reçu : une phrase et un bouton */
+.vide { display: grid; justify-items: start; gap: 1.75rem; max-width: 52rem; }
+.vide p { font-weight: 600; font-size: clamp(1.5rem, 2.9vw, 2.75rem); line-height: 1.18; letter-spacing: -.04em; }
+
+#cisco-plan { margin-top: 0; }
+
+.vlans { padding-top: .5rem; }
+.vlan { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 2rem; padding-block: 1.5rem; border-bottom: 1px solid var(--trait); }
+.vlan:last-child { padding-bottom: 0; border-bottom: 0; }
+.vlan__titre { font-weight: 600; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.vlan__info { margin-top: .2rem; color: var(--doux); overflow-wrap: anywhere; }
+.vlan__tete .option { margin-top: .5rem; }
+.vlan__champs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.vlan__champs .field > label { color: var(--doux); font-weight: 400; }
+.vlan.is-off .vlan__titre { color: var(--doux); }
+
+.avertissement { display: flex; align-items: flex-start; gap: 1rem; max-width: 62rem; padding: 1.35rem 1.6rem; border-radius: 1.5rem; background: #FBF1D3; }
+.avertissement__icone { width: 1.5rem; height: 1.5rem; margin-top: .05rem; }
+.avertissement code { white-space: nowrap; }
+
+/* Les configurations : la seule surface sombre de l'outil */
+.config { gap: 0; overflow: hidden; border-radius: var(--arrondi); background: #0B0B0C; color: #F5F5F7; }
+.config__tete { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: clamp(1.35rem, 2.6vw, 2.25rem) clamp(1.35rem, 2.6vw, 2.25rem) 0; }
+.config__tete h3 { flex: 1 1 12rem; min-width: 0; font-size: clamp(1.5rem, 2.9vw, 2.75rem); line-height: 1.1; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.config .btn--secondary { --fond: rgba(255, 255, 255, .14); --mot: #fff; --reflet: rgba(255, 255, 255, .34); }
+.config :focus-visible { outline-color: #fff; }
+
+/* Une commande = une ligne, jamais repliée. La zone défile sur elle-même, pas la page. */
+.config__texte {
+  max-height: min(38rem, 74vh);
+  padding: clamp(1.35rem, 2.6vw, 2.25rem);
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: .94rem;
+  line-height: 1.7;
+  letter-spacing: 0;
+  white-space: pre;
+  tab-size: 2;
+  scrollbar-color: rgba(255, 255, 255, .4) transparent;
 }
 
-.panel--court p {
-  font-size: 1.05rem;
-  color: var(--ink);
-}
+.config__texte::selection { background: #fff; color: var(--encre); }
+.config__texte:focus-visible { outline-offset: -6px; border-radius: var(--arrondi); }
 
-.panel__action {
-  margin-top: 1.4rem;
-}
+/* 12. FIN DE PAGE ---------------------------------------------------------- */
+.fin { position: relative; z-index: 1; margin-top: calc(-1 * var(--arrondi)); background: var(--verre-fin); color: #fff; }
+.fin-int { display: flex; flex-direction: column; min-height: 100svh; padding-block: calc(var(--arrondi) + 6rem) 1.5rem; }
 
-/* 16. APPARITIONS -----------------------------------------------------------
-   Discrètes et courtes, en CSS seulement. Elles se jouent quand l'élément devient
-   visible (app.js retire l'attribut hidden) : aucun script d'animation à charger. */
+/* « rideau » (scene.js) : la fin est collée sous la feuille, qui se soulève */
+.rideau .fin { position: sticky; bottom: 0; margin-top: 0; }
+
+.fin-titre { max-width: 9em; font-size: clamp(3rem, min(9.4vw, 19vh), 9.5rem); line-height: .98; letter-spacing: -.056em; }
+.fin-texte { max-width: 36rem; margin-top: clamp(1.25rem, 2.2vw, 2rem); color: #D3E3DD; font-weight: 500; font-size: clamp(1.1875rem, 1.6vw, 1.4375rem); line-height: 1.42; letter-spacing: -.02em; }
+.fin .actions { margin-top: clamp(1.75rem, 2.8vw, 2.5rem); }
+
+.pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; margin-top: auto; padding-top: 3rem; color: #D3E3DD; }
+.pied a { display: inline-block; padding-block: .55rem; color: #fff; font-weight: 500; text-underline-offset: .25em; }
+.pied p { align-content: center; }
+
+/* 13. PAGE 404 ------------------------------------------------------------- */
+.nom-404 { width: min(100%, 110svh, 56rem); }
+
+/* 14. APPARITIONS, SAUTS --------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* Ouverture : les deux lignes du titre montent, puis le câble se déroule depuis la prise */
-  .ligne__in {
-    animation: monte .95s var(--ease) both;
-  }
+  .tabpanel { animation: arriver-bloc .7s var(--sortie); }
+  .results { animation: arriver-bloc .8s var(--sortie); }
+  .stat { animation: monter .9s var(--sortie) backwards; }
+  .stat:nth-child(2) { animation-delay: .08s; }
+  .stat:nth-child(3) { animation-delay: .16s; }
 
-  .ligne + .ligne .ligne__in {
-    animation-delay: .09s;
-  }
+  /* Le plan calculé : un bloc de verre d'un seul tenant, puis les fentes s'ouvrent et les couleurs viennent.
+     Rejoué à chaque calcul, car app.js recrée les morceaux. */
+  .segment { animation: couper .9s .25s var(--ressort-doux) backwards; }
+  .segment:nth-child(2) { animation-delay: .37s; }
+  .segment:nth-child(3) { animation-delay: .49s; }
+  .segment:nth-child(4) { animation-delay: .61s; }
+  .segment:nth-child(n + 5) { animation-delay: .73s; }
 
-  .eyebrow,
-  .etat,
-  .hero__bas,
-  .panel {
-    animation: apparait .8s var(--ease) both;
-  }
-
-  .hero__bas { animation-delay: .35s; }
-  .panel { animation-delay: .5s; }
-
-  /* clip-path dévoile le câble dans l'ordre du tracé : d'abord la descente, puis le virage vers la gauche */
-  .fil {
-    animation: deroule 1.5s .3s cubic-bezier(.6, 0, .25, 1) both;
-  }
-
-  .fil__bout {
-    animation: pose .5s 1.7s cubic-bezier(.34, 1.56, .64, 1) both;
-  }
-
-  /* Changement d'onglet et arrivée d'un résultat */
-  .tabpanel {
-    animation: apparait .55s var(--ease);
-  }
-
-  .results {
-    animation: apparait .7s var(--ease);
-  }
-
-  /* Les chiffres clés arrivent l'un après l'autre */
-  .results .stat {
-    animation: apparait .7s var(--ease) both;
-  }
-
-  .results .stat:nth-child(2) { animation-delay: .07s; }
-  .results .stat:nth-child(3) { animation-delay: .14s; }
-
-  /* Les tronçons de la barre VLSM se déploient de gauche à droite (rejoué à chaque calcul : app.js les recrée) */
-  .segment {
-    transform-box: fill-box;
-    transform-origin: left center;
-    animation: troncon .8s var(--ease) both;
-  }
-
-  .segment:nth-child(2) { animation-delay: .06s; }
-  .segment:nth-child(3) { animation-delay: .12s; }
-  .segment:nth-child(4) { animation-delay: .18s; }
-  .segment:nth-child(n+5) { animation-delay: .24s; }
+  .octet { animation: monter .7s var(--sortie) backwards; }
+  .octet:nth-child(2) { animation-delay: .06s; }
+  .octet:nth-child(3) { animation-delay: .12s; }
+  .octet:nth-child(4) { animation-delay: .18s; }
 }
 
-@keyframes monte {
-  from { transform: translateY(112%); }
-}
+@keyframes arriver-bloc { from { opacity: 0; translate: 0 26px; } }
+@keyframes couper { from { fill: #0B4A3B; stroke: #0B4A3B; stroke-width: 1; rx: 0px; } }
 
-@keyframes apparait {
-  from { opacity: 0; transform: translateY(14px); }
-}
+/* Saut vers une partie éloignée : la page sort, la suivante arrive (commandes.js pose data-saut) */
+[data-saut] .barre { view-transition-name: barre; }
+::view-transition-group(barre) { z-index: 9; }
+[data-saut]::view-transition-old(root) { animation: partir .21s cubic-bezier(.5, 0, .9, .5) both; }
+[data-saut]::view-transition-new(root) { animation: arriver .76s .17s var(--sortie) both; }
+@keyframes partir { to { opacity: 0; transform: translateY(calc(var(--sens, 1) * -9vh)); } }
+@keyframes arriver { from { opacity: 0; transform: translateY(calc(var(--sens, 1) * 22vh)); } }
+[data-saut="haut"]::view-transition-old(root),
+[data-saut="haut"]::view-transition-new(root) { --sens: -1; }
 
-@keyframes deroule {
-  0% { clip-path: inset(-24px -24px 100% calc(100% - 40px)); }
-  45% { clip-path: inset(-24px -24px -24px calc(100% - 40px)); }
-  100% { clip-path: inset(-24px -24px -24px -24px); }
-}
+/* 15. PETITS ÉCRANS -------------------------------------------------------- */
 
-@keyframes pose {
-  from { transform: scale(0); }
-}
-
-@keyframes troncon {
-  from { transform: scaleX(0); }
-}
-
-/* 17. RESPONSIVE ------------------------------------------------------------
-   La feuille est pensée d'abord pour un téléphone de 320 px ; chaque palier ajoute de la place. */
-
-/* Tableau d'adressage étroit : chaque sous-réseau devient une fiche (aucune donnée masquée,
-   aucun défilement horizontal). On mesure la largeur de la zone du tableau (requête de conteneur),
-   pas celle de l'écran. « screen » : à l'impression, on garde un vrai tableau. */
+/* Tableau étroit : chaque sous-réseau devient une fiche. On mesure la zone du tableau, pas l'écran.
+   « screen » : à l'impression, on garde un vrai tableau. */
 @media screen {
-  @container (max-width: 61.99rem) {
+  @container (max-width: 65rem) {
     .table-cards,
     .table-cards tbody,
     .table-cards tr,
     .table-cards td,
-    .table-cards tbody th {
-      display: block;
-    }
+    .table-cards tbody th { display: block; }
 
-    /* Les en-têtes restent lus par les lecteurs d'écran, mais sont cachés à l'écran */
-    .table-cards thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-    }
+    /* Les en-têtes restent lus par les lecteurs d'écran */
+    .table-cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-    .table-cards tbody tr {
-      padding: 1rem 0 .9rem;
-      border-top: 1px solid var(--ink);
-    }
+    .table-cards tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 2.25rem 3rem; }
+    .table-cards tbody th { padding: 0 0 .4rem 1.5rem; border: 0; font-size: 1.25rem; letter-spacing: -.03em; overflow-wrap: anywhere; }
 
-    /* Nom du sous-réseau = titre de la fiche */
-    .table-cards tbody th {
-      padding: 0 0 .5rem;
-      border: 0;
-      font-family: var(--serif);
-      font-size: 1.45rem;
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -.02em;
-      overflow-wrap: anywhere;
-    }
-
-    /* Chaque cellule : libellé (repris de data-label) à gauche, valeur à droite */
-    .table-cards td {
-      display: grid;
-      grid-template-columns: minmax(5.5rem, 34%) minmax(0, 1fr);
-      gap: .75rem;
-      padding: .5rem 0;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    /* En fiche, une valeur trop longue pour l'écran passe à la ligne plutôt que de déborder */
+    .table-cards td { display: grid; grid-template-columns: minmax(6.5rem, 40%) minmax(0, 1fr); gap: .75rem; padding: .6rem 0; }
     .table-cards td.mono,
-    .table-cards td.num {
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
-
-    .table-cards td::before {
-      content: attr(data-label);
-      font-family: var(--sans);
-      font-size: .84rem;
-      color: var(--ink-2);
-    }
-
-    .table-cards tbody tr td:last-child {
-      border-bottom: 0;
-    }
-  }
-
-  /* Zone moyenne (tablette) : deux fiches par rangée */
-  @container (min-width: 38rem) and (max-width: 61.99rem) {
-    .table-cards tbody {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 2.5rem;
-    }
+    .table-cards td.num { white-space: normal; overflow-wrap: anywhere; }
+    .table-cards td::before { content: attr(data-label); color: var(--doux); }
+    .table-cards tr td:last-child { border-bottom: 0; }
   }
 }
 
-/* Chiffres clés sur zone étroite : une ligne par chiffre, libellé à gauche, valeur à droite */
-@container (max-width: 27rem) {
-  .stat {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: .7rem 0;
-    border-bottom: 1px solid var(--line-soft);
-  }
-
-  .stat + .stat {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .stat:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  .stat__value {
-    font-size: 2rem;
-  }
+/* Chiffres clés sur zone étroite : le premier en grand, une ligne par chiffre */
+@container (max-width: 34rem) {
+  .stat { grid-column: 1 / -1; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .stat__value { font-size: clamp(2rem, 12cqi, 3.5rem); }
 }
 
-/* Très petits écrans (moins de 400px) : la barre d'en-tête se resserre pour tout garder sur une ligne */
-@media (max-width: 399.98px) {
-  .site-header__inner {
-    gap: .5rem;
-  }
-
-  .brand {
-    gap: .5rem;
-    font-size: .9rem;
-  }
-
-  .brand__mono {
-    width: 2rem;
-    height: 2rem;
-    font-size: .88rem;
-  }
-
-  .header-link {
-    gap: .3rem;
-    padding: 0 .75rem 0 .85rem;
-    font-size: .82rem;
-  }
+@media (min-width: 40rem) {
+  .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grille__large { grid-column: 1 / -1; }
+  .vlan__champs { grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 1fr); }
 }
 
-/* À partir de 480px : une ligne de besoin = numéro | nom | hôtes | supprimer */
-@media (min-width: 480px) {
-  .besoin {
-    grid-template-columns: 1.6rem minmax(0, 1fr) minmax(6rem, 9rem) auto;
-    grid-template-areas: "num nom hotes suppr";
-  }
-
-  .besoin::before {
-    display: block;
-  }
-
-  .tab {
-    grid-template-areas:
-      "ico num"
-      "ico nom";
-    align-content: center;
-    gap: .15rem .8rem;
-    padding: .8rem 1rem .9rem .25rem;
-  }
-
-  .tab + .tab {
-    padding-left: 1rem;
-  }
-
-  .tab__port {
-    width: 34px;
-  }
-
-  .tab__num {
-    align-self: end;
-  }
-
-  .tab__nom {
-    align-self: start;
-    font-size: .95rem;
-  }
+/* Le bouton entre dans la pilule de l'adresse */
+@media (min-width: 48rem) {
+  .form--ligne { --champ: clamp(4.25rem, 7vw, 6.5rem); }
+  .form--ligne .input { padding-right: 13rem; }
+  .form--ligne > div:last-child { position: absolute; right: calc((var(--champ) - 3.375rem) / 2); top: calc(1.435rem + 1.61rem + .9rem + (var(--champ) - 3.375rem) / 2); }
 }
 
-/* À partir de 600px : réglages sur 2 colonnes, ligne de VLAN = numéro | nom | ports */
-@media (min-width: 600px) {
-  .grille {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* Champ qui prend toute la largeur de la grille (sous-réseau de management, bannière…) */
-  .grille__large {
-    grid-column: 1 / -1;
-  }
-
-  .vlan__champs {
-    grid-template-columns: minmax(5rem, 7rem) minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .config__texte {
-    font-size: .9rem;
-  }
+/* Le nom du bloc à gauche, son contenu à droite */
+@media (min-width: 68rem) {
+  .groupe,
+  .card:not(.card--large, .config, .card--barre) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: 3rem; }
+  .groupe legend { grid-column: 1; }
+  .groupe > :not(legend),
+  .card:not(.card--large, .config, .card--barre) > :not(h3) { grid-column: 2; }
+  .groupe > :nth-child(2) { grid-row: 1; padding-top: .3rem; }
+  .vlan { grid-template-columns: 17rem minmax(0, 1fr); }
 }
 
-/* À partir de 760px : le nom de l'outil rejoint la barre d'en-tête */
-@media (min-width: 760px) {
-  .site-header__outil {
-    display: flex;
-  }
+/* Écran étroit ou tenu debout : le nom sur deux lignes, et le réseau se découpe de haut en bas */
+@media (max-width: 36rem), (max-width: 64rem) and (max-aspect-ratio: 1/1) {
+  .nom-ligne { display: none; }
+  .nom-pile { display: block; }
+  .manifeste { font-size: clamp(2.1rem, 7vw, 5.25rem); }
+  .fin-titre { font-size: clamp(3rem, min(15.6vw, 19vh), 10.5rem); }
+
+  .decoupe-scene { gap: 2.25rem; padding-block: 5.5rem 1.5rem; }
+  .phrase { font-size: clamp(2.6rem, 11.4vw, 6rem); }
+  .reseau { flex: 0 1 34rem; height: 60svh; min-height: 21rem; }
+  .reseau-nom { inset: 0 auto auto 0; width: 46%; height: 50%; padding: 1.35rem 1.1rem; align-content: start; font-size: clamp(.9rem, 4.3vw, 2rem); white-space: nowrap; }
+  .tranches { flex-direction: column; height: 100%; }
+  .tranche { --f: 2.5px; --r: .8rem; --re: 1.75rem; display: flex; align-items: center; gap: 1.1rem; min-height: 0; }
+  .bloc { flex: none; width: 46%; height: 100%; clip-path: inset(calc(var(--g) * var(--f) - .6px) 0 calc(var(--d) * var(--f) - .6px) 0 round calc(var(--g) * var(--r)) calc(var(--g) * var(--r)) calc(var(--d) * var(--r)) calc(var(--d) * var(--r))); }
+  .tr-1 .bloc { clip-path: inset(0 0 calc(var(--d) * var(--f) - .6px) 0 round var(--re) var(--re) calc(var(--d) * var(--r)) calc(var(--d) * var(--r))); }
+  .tr-5 .bloc { clip-path: inset(calc(var(--g) * var(--f) - .6px) 0 0 0 round calc(var(--g) * var(--r)) calc(var(--g) * var(--r)) var(--re) var(--re)); }
+  .tr-4 { --f: 1.5px; }
+  .matiere { left: 0; right: 0; bottom: auto; width: auto; top: calc(-100% * var(--o) / var(--n)); height: calc(100% * 256 / var(--n)); }
+  .ton { inset: -1px 0; }
+  .prefixe,
+  .tr-1 .prefixe { left: 1.2rem; bottom: .9rem; font-size: clamp(1.75rem, 9vw, 3.75rem); }
+  .tr-3 .prefixe { left: 1.2rem; bottom: auto; top: 50%; translate: 0 -50%; font-size: clamp(1.4rem, 6vw, 2.75rem); }
+  .etiquette,
+  .tr-5 .etiquette { padding: 0; text-align: left; }
+  .etiquette b { display: inline; }
+  .tr-1 .etiquette b,
+  .tr-2 .etiquette b { display: block; }
 }
 
-/* À partir de 860px : la prise passe à droite du titre, le texte du hero sur deux colonnes */
-@media (min-width: 860px) {
-  .hero__haut {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--etat-w);
-    grid-template-areas:
-      "sur etat"
-      "titre etat";
-    column-gap: 2rem;
-    padding-right: 0;
-  }
-
-  .eyebrow { grid-area: sur; }
-  .hero h1 { grid-area: titre; }
-
-  .etat {
-    grid-area: etat;
-    flex-direction: row;
-    justify-content: flex-start;
-    margin: 0;
-  }
-
-  /* Le câble reste centré sous la prise, qui est maintenant au début de la colonne de droite */
-  .fil {
-    right: calc(var(--etat-w) - (var(--jack-w) + 5px) / 2);
-    left: -.75rem;
-    bottom: -1.9rem;
-    border-bottom-right-radius: 38px;
-  }
-
-  .hero__bas {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
-    align-items: start;
-  }
-
-  .tab {
-    min-height: 5.25rem;
-  }
-
-  .tab__nom {
-    font-size: 1.02rem;
-  }
+@media (max-width: 36rem) {
+  .scene-nom { padding-inline: 1.5rem; }
+  .scene-bas .actions { flex-direction: column; align-items: center; }
+  .lien-large { display: none !important; }
+  .besoin { grid-template-columns: minmax(0, 1fr) 5.25rem auto; }
+  .tabs { width: 100%; }
+  .tab { flex: 1 1 auto; padding: 0 .5rem; }
+  .loupe-mots > span { padding: 0; }
+  .tab-long { display: none; }
+  .form .btn[type="submit"],
+  .fin .actions .btn { width: 100%; }
+  .actions .btn--sm { flex: 1 1 auto; }
+  .suite .btn { width: 100%; padding: 0 1rem; }
+  .segment { rx: .6rem; stroke-width: 3; }
 }
 
-/* À partir de 1000px : titre du bloc à gauche, contenu à droite (comme les compétences du portfolio) ;
-   ligne de VLAN = sous-réseau à gauche, champs à droite */
-@media (min-width: 1000px) {
-  .card:not(.card--large):not(.config) {
-    grid-template-columns: 15rem minmax(0, 1fr);
-  }
-
-  .card:not(.card--large):not(.config) > h3 {
-    grid-column: 1;
-  }
-
-  .card:not(.card--large):not(.config) > :not(h3) {
-    grid-column: 2;
-  }
-
-  .vlan {
-    grid-template-columns: 17rem minmax(0, 1fr);
-    align-items: start;
-  }
+@media (max-width: 22.5rem) {
+  .bloc,
+  .reseau-nom { width: 40%; }
+  .reseau-nom { padding-inline: .8rem; font-size: .8rem; }
+  .tranche { gap: .7rem; }
+  .etiquette { font-size: .95rem; }
 }
 
-/* 18. IMPRESSION : un plan d'adressage lisible en noir et blanc ---------------- */
+/* Fenêtre basse (petit portable, téléphone couché) */
+@media (max-height: 34rem) and (min-aspect-ratio: 1/1) {
+  .nom-ligne { width: min(100%, 210svh); }
+  .scene-nom { padding-block: 4.5rem 1.5rem; }
+  .scene-bas,
+  .scene-bas .actions { margin-top: 1.1rem; }
+  .decoupe-scene { gap: 1.5rem; padding-block: 4.75rem 1rem; }
+  .phrase { font-size: clamp(2rem, 11svh, 4rem); }
+  .reseau,
+  .tranches { --bloc-h: 32svh; }
+}
+
+/* 16. IMPRESSION : seulement les résultats, en A4 paysage ------------------ */
 @media print {
-  /* Paysage : les 8 colonnes du plan VLSM tiennent sur la largeur */
-  @page {
-    size: A4 landscape;
-    margin: 1.2cm;
-  }
+  @page { size: A4 landscape; margin: 1.2cm; }
 
-  body {
-    display: block;
-    background: #fff;
-    color: #000;
-    font-size: 10pt;
-  }
+  html { font-size: 10pt; }
 
-  /* Tout ce qui ne sert qu'à l'écran disparaît : en-tête, pied de page, onglets,
-     formulaires, boutons, exemples, décor. Seuls le titre et les résultats restent. */
-  .site-header,
-  .site-footer,
-  .skip-link,
-  .hero__bas,
-  .etat,
-  .fil,
-  .panel__label,
+  .barre,
+  .evitement,
+  .entree,
+  .decoupe,
+  .fin,
+  .titre,
   .tabs,
   .exemples,
   .form,
   .actions,
   .suite,
   .vide,
-  .noscript,
-  .config__port {
-    display: none !important;
-  }
+  .noscript { display: none !important; }
 
-  .wrap {
-    max-width: none;
-    padding: 0;
-  }
+  .feuille { margin: 0 !important; padding: 0; }
+  .large,
+  .outils,
+  .tabpanel { padding: 0; }
 
-  .hero {
-    padding: 0 0 .4cm;
-  }
+  .results { display: block; margin: 0; }
+  .results > * + * { margin-top: .5cm; }
+  .results-head h2 { font-size: 16pt; }
+  .stat__value { font-size: 18pt; }
+  .binary { font-size: 13pt; }
+  .barre-plan { height: 1.4cm; }
 
-  .hero__haut {
-    display: block;
-    padding: 0;
-  }
-
-  .hero h1 {
-    margin: 0;
-    font-size: 18pt;
-    letter-spacing: 0;
-  }
-
-  .ligne {
-    display: inline;
-    overflow: visible;
-    padding: 0;
-    margin: 0;
-  }
-
-  .ligne__in {
-    display: inline;
-  }
-
-  .eyebrow {
-    margin-bottom: .1cm;
-  }
-
-  /* Plus d'ombres ni de fonds */
-  .panel,
-  .tabpanel,
-  .card,
-  .config {
-    margin: 0;
-    padding: 0;
-    background: none;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .results {
-    margin-top: 0;
-    padding-top: 0;
-    border: 0;
-    gap: .45cm;
-  }
-
-  .results-head h2 {
-    font-size: 15pt;
-    letter-spacing: 0;
-  }
-
-  h1, h2, h3, p, th, td, dt, dd, li, pre,
-  .stat__value,
-  .stat__label,
-  .data-table .mono,
-  .bits-hote,
-  .config__tete h3,
-  .config__texte {
-    color: #000 !important;
-  }
-
-  .card > h3,
-  .config__tete h3 {
-    font-size: 12pt;
-  }
-
-  /* Chiffres clés : 3 cases encadrées */
-  .stats {
-    border: 1px solid #000;
-  }
-
-  .stat {
-    padding: .2cm .3cm;
-  }
-
-  .stat + .stat {
-    border-left: 1px solid #000;
-  }
-
-  .stat__value {
-    font-size: 15pt;
-    letter-spacing: 0;
-  }
-
-  .binary {
-    font-size: 11pt;
-  }
-
-  .bits-reseau { border-bottom-color: #000; }
-  .bits-hote { border-bottom-color: #999; }
-  .swatch--reseau { background: #000; }
-  .swatch--hote { background: #999; }
-
-  .swatch,
   .bits-reseau,
   .bits-hote,
-  .barre,
-  .pastille {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
+  .swatch,
+  .pastille,
+  .barre-plan,
+  .table-cards tbody th::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-  /* Tableaux : traits noirs, en-têtes répétés sur chaque page, lignes jamais coupées */
-  .table-zone {
-    overflow: visible;
-  }
-
-  .data-table {
-    font-size: 9pt;
-  }
-
-  .data-table thead {
-    display: table-header-group;
-  }
-
-  .data-table thead th {
-    color: #000;
-    border-bottom: 1.5px solid #000;
-  }
-
-  .data-table td,
-  .data-table tbody th {
-    padding: .15cm .2cm;
-    border-bottom: 1px solid #888;
-  }
-
+  .table-zone { overflow: visible; }
+  .data-table { font-size: 9pt; }
+  .data-table thead { display: table-header-group; }
+  .data-table :is(th, td) { padding: .15cm .25cm .15cm 0; }
   .data-table tr,
-  .card,
-  .stats,
-  .avertissement {
-    break-inside: avoid;
-  }
+  .card:not(.config),
+  .avertissement { break-inside: avoid; }
 
-  /* Même taille pour toutes les cellules */
-  .data-table .mono,
-  .data-table .num {
-    font-size: 9pt;
-  }
-
-  .seg-0 { fill: #222; background: #222; }
-  .seg-1 { fill: #555; background: #555; }
-  .seg-2 { fill: #888; background: #888; }
-  .seg-3 { fill: #bbb; background: #bbb; }
-
-  .segment {
-    stroke: #fff;
-  }
-
-  .hachures__fond {
-    fill: #fff;
-  }
-
-  .hachures__trait {
-    fill: #000;
-  }
-
-  .pastille--libre {
-    border-color: #000;
-    background: repeating-linear-gradient(45deg, #000 0 2px, #fff 2px 5px);
-  }
-
-  .blocs li {
-    border: 1px solid #000;
-  }
-
-  .avertissement {
-    background: none;
-    border: 1.5px solid #000;
-    border-radius: 0;
-  }
-
-  .avertissement code {
-    background: none;
-    border: 0;
-    padding: 0;
-  }
-
-  .config__tete {
-    padding: 0 0 .15cm;
-    border-bottom: 1.5px solid #000;
-  }
-
-  /* Configuration imprimée en entier, sans zone défilante, lignes longues repliées */
-  .config__texte {
-    max-height: none;
-    padding: .2cm 0 0;
-    overflow: visible;
-    font-size: 8pt;
-    line-height: 1.45;
-    white-space: pre-wrap;
-  }
+  /* Configuration imprimée en entier, en noir sur blanc, lignes longues repliées */
+  .config { display: block; background: none; color: #000; border-radius: 0; }
+  .config__tete { padding: 0; }
+  .config__tete h3 { font-size: 13pt; }
+  .config__texte { max-height: none; padding: .2cm 0 0; overflow: visible; font-size: 8pt; line-height: 1.45; white-space: pre-wrap; }
 }
 
-/* 19. PRÉFÉRENCES D'ACCESSIBILITÉ ------------------------------------------- */
-/* « Moins de mouvement » : plus aucune animation ni transition (les apparitions sont déjà
-   dans un bloc « no-preference » ; ceci coupe aussi les micro-interactions). */
+/* 17. PRÉFÉRENCES D'ACCESSIBILITÉ ------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    transition-duration: .01ms !important;
     animation-duration: .01ms !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
   }
 }
 
-/* Contraste renforcé demandé par le système : traits et textes discrets passent à l'encre */
 @media (prefers-contrast: more) {
-  :root {
-    --ink-2: #15181B;
-    --ink-3: #2A2F34;
-    --line: rgba(21, 24, 27, .6);
-    --line-soft: rgba(21, 24, 27, .4);
-    --field-line: #15181B;
-  }
+  :root { --doux: #3A3A3E; --gris: #55555A; --trait: #86868B; }
 }
 
-/* Mode « couleurs forcées » (contraste élevé de Windows) : les états gardent un repère visible */
+/* Mode « couleurs forcées » de Windows : les états gardent un repère visible */
 @media (forced-colors: active) {
-  .tab[aria-selected="true"] {
-    outline: 2px solid Highlight;
-    outline-offset: -4px;
-  }
-
-  .case:checked::before {
-    background: Highlight;
-  }
-
-  .segment {
-    stroke: Canvas;
-  }
+  .btn-fond,
+  .capsule::before,
+  .pill,
+  .tabs { border: 1px solid ButtonText; }
+  .btn-mot { color: ButtonText; }
+  .tab[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -4px; }
+  .case:checked { background: Highlight; forced-color-adjust: none; }
+  .segment { stroke: Canvas; }
 }

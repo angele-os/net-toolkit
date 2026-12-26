@@ -56,7 +56,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html 404.html favicon.svg robots.txt sitemap.xml _site/
-          cp -R css js fonts _site/
+          cp -R css js fonts img _site/
 
       - name: Lister les fichiers publiés
         run: find _site -type f | sort

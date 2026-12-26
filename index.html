@@ -6,105 +6,97 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ECEDE8">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="Calculateur IPv4 et VLSM : adresse réseau, broadcast, masque, plage utilisable et plan d'adressage. Calculs faits dans le navigateur.">
   <title>net-toolkit — Calculateur IPv4 &amp; VLSM</title>
   <!-- Référencement : adresse officielle de la page -->
   <link rel="canonical" href="https://reseau.ange-bonkoski.fr/">
-  <!-- Open Graph : aperçu quand le lien est partagé (réseaux sociaux, messageries). L'image viendra plus tard. -->
+  <!-- Open Graph : aperçu quand le lien est partagé (réseaux sociaux, messageries). ?v= : à changer si l'image change, sinon les réseaux gardent l'ancienne. -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://reseau.ange-bonkoski.fr/">
   <meta property="og:site_name" content="net-toolkit">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Calculateur IPv4 &amp; VLSM — net-toolkit">
-  <meta property="og:description" content="Analyse d'adresse IPv4 et plan d'adressage VLSM, avec export CSV. Tout est calculé dans le navigateur : rien n'est envoyé.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:description" content="Analyse d'adresse IPv4, plan d'adressage VLSM et configuration Cisco. Tout est calculé dans le navigateur : rien n'est envoyé.">
+  <meta property="og:image" content="https://reseau.ange-bonkoski.fr/img/apercu.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="net-toolkit, avec une goutte de verre vert dans la lettre o">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- Favicon dans un fichier : la CSP n'a plus besoin d'autoriser les images data: -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <!-- Polices du site, préchargées : Instrument Sans (interface) et Newsreader (titres). IBM Plex Mono se charge avec la feuille de style. -->
-  <link rel="preload" href="fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-opsz-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- boot.js s'exécute avant le premier affichage : il signale que les animations sont permises. -->
+  <script src="js/boot.js"></script>
   <link rel="stylesheet" href="css/style.css">
+  <!-- app.js : l'outil. scene.js et commandes.js : les animations, sans aucun calcul. -->
   <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/scene.js"></script>
+  <script type="module" src="js/commandes.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <a class="evitement" href="#outils" data-vers="outils">Aller aux outils</a>
 
-  <!-- Dessins repris du portfolio (identité « le fil ») : la prise RJ45 et sa fiche, et un port vu de face.
-       Définis une seule fois ici, puis affichés avec <use href="#…">. Purement décoratifs. -->
-  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
-    <symbol id="jack" viewBox="0 0 60 116">
-      <rect class="jack-house" x="3" y="2" width="54" height="46" rx="7"/>
-      <rect class="jack-hole" x="14" y="24" width="32" height="24" rx="2"/>
-      <circle class="jack-led-off" cx="14" cy="13" r="3.2"/>
-      <circle class="jack-led" cx="46" cy="13" r="3.2"/>
-      <rect class="jack-plug" x="17" y="29" width="26" height="46" rx="2.5"/>
-      <path class="jack-pins" d="M21 32v9M23.6 32v9M26.2 32v9M28.8 32v9M31.4 32v9M34 32v9M36.6 32v9M39.2 32v9"/>
-      <rect class="jack-tab" x="25" y="50" width="10" height="17" rx="1.5"/>
-      <path class="jack-boot" d="M17 75h26l-6.5 39h-13z"/>
-      <path class="jack-ribs" d="M19.5 84h21M21 93h18M22.5 102h15"/>
-    </symbol>
-    <symbol id="port" viewBox="0 0 44 36">
-      <rect class="port-house" x="1" y="1" width="42" height="34" rx="5"/>
-      <path class="port-hole" d="M10 28V13h6V8h12v5h6v15z"/>
-      <path class="port-pins" d="M14.5 28v-5M17.5 28v-5M20.5 28v-5M23.5 28v-5M26.5 28v-5M29.5 28v-5"/>
-      <circle class="port-led" cx="37" cy="6.5" r="2.3"/>
-    </symbol>
-  </svg>
-
-  <header class="site-header">
-    <div class="wrap site-header__inner">
-      <a class="brand" href="https://ange-bonkoski.fr"><span class="brand__mono" aria-hidden="true">AB</span><span class="brand__nom">Ange Bonkoski</span></a>
-      <p class="site-header__outil"><span class="site-header__nom">net-toolkit</span> <span class="site-header__version">v1.1.0</span></p>
-      <a class="header-link" href="https://github.com/angele-os/net-toolkit">
-        <span>Code source</span>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-      </a>
+  <header class="barre" id="barre">
+    <div class="capsule">
+      <a class="marque" href="#accueil" data-vers="accueil">net-toolkit</a>
+      <nav class="liens" aria-label="Navigation principale">
+        <a href="#outils" data-vers="outils">Outils</a>
+        <a href="https://github.com/angele-os/net-toolkit">Code</a>
+        <a class="lien-large" href="https://ange-bonkoski.fr">Portfolio</a>
+      </nav>
     </div>
   </header>
 
-  <main id="contenu" class="wrap">
-    <section class="hero" aria-labelledby="titre">
-      <div class="hero__haut">
-        <p class="eyebrow">OUTIL RÉSEAU — IPv4 &amp; VLSM</p>
-        <!-- Chaque ligne du titre est dans son propre bloc : elles montent l'une après l'autre à l'ouverture (style.css). -->
-        <h1 id="titre"><span class="ligne"><span class="ligne__in">Calculateur de</span></span> <span class="ligne"><span class="ligne__in">sous-réseaux</span></span></h1>
-        <!-- La prise réseau : voyant vert = tout est calculé sur place. -->
-        <div class="etat">
-          <svg class="jack" viewBox="0 0 60 116" aria-hidden="true" focusable="false"><use href="#jack"/></svg>
-          <div class="etat__texte">
-            <p class="etat__titre">Calculs 100 % locaux</p>
-            <p class="etat__detail">rien n'est envoyé</p>
+  <main id="contenu">
+    <!-- Accueil : au défilement, on traverse la goutte de verre du « o » et on arrive dans la phrase. -->
+    <section class="entree" id="accueil" aria-labelledby="titre">
+      <h1 class="sr-only" id="titre">net-toolkit, calculateur de sous-réseaux IPv4 et VLSM</h1>
+      <div class="scene" id="scene">
+        <div class="scene-nom">
+          <!-- Le titre est dessiné : un texte agrandi quarante fois deviendrait flou. Une ligne, ou deux sur un écran étroit. -->
+          <svg class="nom nom-ligne" viewBox="0 -747.3 4389.4 771" data-cx="2333.4" data-cy="489.5" data-rx="122.1" data-ry="158.4" aria-hidden="true" focusable="false"><defs><radialGradient id="gl-fond" cx=".56" cy=".8" r=".95"><stop offset="0" stop-color="#C1E4D9"/><stop offset=".45" stop-color="#428D79"/><stop offset="1" stop-color="#002219"/></radialGradient><radialGradient id="gl-eclat"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".4"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><clipPath id="gl-creux"><path d="M2385.8 -99.4Q2422.8 -99.4 2450.2 -118.3Q2477.7 -137.1 2492.9 -172.8Q2508.1 -208.5 2508.1 -257.3Q2508.1 -307 2492.9 -342.5Q2477.7 -377.9 2450.2 -397.1Q2422.8 -416.2 2385.8 -416.2Q2349.3 -416.2 2321.8 -397.1Q2294.3 -378 2279.1 -342.5Q2263.9 -307 2263.9 -257.3Q2263.9 -208.4 2279.1 -172.8Q2294.3 -137.1 2321.8 -118.3Q2349.2 -99.4 2385.8 -99.4Z"/></clipPath></defs><path class="lettre" transform="translate(-52.6 0)" d="M188.1 -288.2V0H52.6V-515.6H185.7V-434.5Q205.2 -467.1 231.6 -488.9Q276.8 -526.2 345.8 -526.2Q400.6 -526.2 441.3 -502.7Q481.9 -479.1 504.8 -433.7Q527.7 -388.3 527.7 -322.4V0H392.2V-298.8Q392.2 -353 366.6 -380.6Q340.9 -408.2 293.8 -408.2Q263 -408.2 239 -395.8Q215 -383.4 201.6 -356.9Q188.1 -330.3 188.1 -288.2Z"/><path class="lettre" transform="translate(-52.6 0)" d="M828.6 11.7Q750.8 11.7 693.4 -22.7Q635.9 -57.2 604.6 -118.2Q573.3 -179.2 573.3 -257.3Q573.3 -336.3 605.2 -397.1Q637.1 -457.9 693.9 -492.6Q750.6 -527.3 823.6 -527.3Q880.3 -527.3 926.3 -507.8Q972.2 -488.3 1005.5 -452.6Q1038.8 -416.9 1056.9 -367.9Q1074.9 -319 1074.9 -259.8V-223.3H705.8Q707.1 -186.5 720.6 -157.9Q735.5 -126.4 763.7 -109.1Q791.9 -91.8 832.5 -91.8Q861.9 -91.8 884.6 -100.6Q907.4 -109.3 922.3 -124.9Q937.2 -140.6 944.2 -161.1L1069.5 -160.6Q1059.8 -110.1 1026 -71Q992.3 -32 941.5 -10.1Q890.7 11.7 828.6 11.7ZM706.8 -311.9H946.5Q943.5 -339.2 932.8 -360.6Q918.1 -390.3 890.9 -406.5Q863.7 -422.7 826.2 -422.7Q789.6 -422.7 762.2 -406.5Q734.8 -390.3 720.3 -360.6Q709.8 -339.2 706.8 -311.9Z"/><path class="lettre" transform="translate(-52.6 0)" d="M1404.9 -515.6V-407.9H1299.9V-154.6Q1299.9 -128.2 1310.7 -117.7Q1321.5 -107.3 1351.1 -107.3Q1363.2 -107.3 1379.5 -107.5Q1395.8 -107.7 1405.3 -107.7V0H1325.5Q1242.6 0 1203.3 -32.9Q1164 -65.7 1164 -134V-407.9H1074.8V-515.6H1164V-656.2H1299.9V-515.6Z"/><path class="lettre" transform="translate(-52.6 0)" d="M1759.7 -343.1V-232.8H1430.8V-343.1Z"/><path class="lettre" transform="translate(-52.6 0)" d="M2119.5 -515.6V-407.9H2014.6V-154.6Q2014.6 -128.2 2025.3 -117.7Q2036.1 -107.3 2065.7 -107.3Q2077.8 -107.3 2094.1 -107.5Q2110.4 -107.7 2119.9 -107.7V0H2040.1Q1957.2 0 1917.9 -32.9Q1878.7 -65.7 1878.7 -134V-407.9H1789.4V-515.6H1878.7V-656.2H2014.6V-515.6Z"/><path class="lettre" transform="translate(-52.6 0)" d="M2385.8 11.7Q2309 11.7 2250.6 -22.1Q2192.2 -55.9 2159.6 -116.4Q2127.1 -177 2127.1 -257.3Q2127.1 -338.1 2159.6 -398.7Q2192.2 -459.3 2250.6 -493.3Q2309 -527.3 2385.8 -527.3Q2463.5 -527.3 2521.6 -493.3Q2579.8 -459.3 2612.4 -398.7Q2644.9 -338.1 2644.9 -257.3Q2644.9 -177 2612.4 -116.4Q2579.8 -55.9 2521.6 -22.1Q2463.5 11.7 2385.8 11.7ZM2385.8 -99.4Q2422.8 -99.4 2450.2 -118.3Q2477.7 -137.1 2492.9 -172.8Q2508.1 -208.5 2508.1 -257.3Q2508.1 -307 2492.9 -342.5Q2477.7 -377.9 2450.2 -397.1Q2422.8 -416.2 2385.8 -416.2Q2349.3 -416.2 2321.8 -397.1Q2294.3 -378 2279.1 -342.5Q2263.9 -307 2263.9 -257.3Q2263.9 -208.4 2279.1 -172.8Q2294.3 -137.1 2321.8 -118.3Q2349.2 -99.4 2385.8 -99.4Z"/><path class="lettre" transform="translate(-52.6 0)" d="M2926 11.7Q2849.2 11.7 2790.8 -22.1Q2732.4 -55.9 2699.8 -116.4Q2667.2 -177 2667.2 -257.3Q2667.2 -338.1 2699.8 -398.7Q2732.4 -459.3 2790.8 -493.3Q2849.2 -527.3 2926 -527.3Q3003.7 -527.3 3061.8 -493.3Q3120 -459.3 3152.5 -398.7Q3185.1 -338.1 3185.1 -257.3Q3185.1 -177 3152.5 -116.4Q3120 -55.9 3061.8 -22.1Q3003.7 11.7 2926 11.7ZM2926 -99.4Q2962.9 -99.4 2990.4 -118.3Q3017.9 -137.1 3033.1 -172.8Q3048.2 -208.5 3048.2 -257.3Q3048.2 -307 3033.1 -342.5Q3017.9 -377.9 2990.4 -397.1Q2962.9 -416.2 2926 -416.2Q2889.5 -416.2 2862 -397.1Q2834.5 -378 2819.3 -342.5Q2804.1 -307 2804.1 -257.3Q2804.1 -208.4 2819.3 -172.8Q2834.5 -137.1 2861.9 -118.3Q2889.4 -99.4 2926 -99.4Z"/><path class="lettre" transform="translate(-52.6 0)" d="M3366.3 -727.5V0H3230.8V-727.5Z"/><path class="lettre" transform="translate(-52.6 0)" d="M3435 0V-727.5H3570.5V-313.7H3571.5L3760.5 -515.6H3921.2L3716.4 -292.1L3932.3 0H3773.1L3614 -213.6L3570.5 -166.9V0Z"/><path class="lettre" transform="translate(-52.6 0)" d="M3943.5 0V-515.6H4079V0ZM4011.2 -585.3Q3977.2 -585.3 3954.9 -606.5Q3932.6 -627.6 3932.6 -659.1Q3932.6 -690.8 3954.9 -712Q3977.2 -733.3 4011 -733.3Q4044.9 -733.3 4067.4 -712.2Q4089.9 -691.1 4089.9 -659.1Q4089.9 -627.4 4067.3 -606.4Q4044.8 -585.3 4011.2 -585.3Z"/><path class="lettre" transform="translate(-52.6 0)" d="M4441.6 -515.6V-407.9H4336.6V-154.6Q4336.6 -128.2 4347.4 -117.7Q4358.2 -107.3 4387.8 -107.3Q4399.9 -107.3 4416.2 -107.5Q4432.5 -107.7 4442 -107.7V0H4362.2Q4279.3 0 4240 -32.9Q4200.7 -65.7 4200.7 -134V-407.9H4111.5V-515.6H4200.7V-656.2H4336.6V-515.6Z"/><g class="goutte"><path transform="translate(-52.6 0)" fill="#002219" stroke="#002219" stroke-width="2.5" d="M2385.8 -99.4Q2422.8 -99.4 2450.2 -118.3Q2477.7 -137.1 2492.9 -172.8Q2508.1 -208.5 2508.1 -257.3Q2508.1 -307 2492.9 -342.5Q2477.7 -377.9 2450.2 -397.1Q2422.8 -416.2 2385.8 -416.2Q2349.3 -416.2 2321.8 -397.1Q2294.3 -378 2279.1 -342.5Q2263.9 -307 2263.9 -257.3Q2263.9 -208.4 2279.1 -172.8Q2294.3 -137.1 2321.8 -118.3Q2349.2 -99.4 2385.8 -99.4Z"/><g transform="translate(-52.6 0)"><g clip-path="url(#gl-creux)"><path fill="url(#gl-fond)" d="M2385.8 -99.4Q2422.8 -99.4 2450.2 -118.3Q2477.7 -137.1 2492.9 -172.8Q2508.1 -208.5 2508.1 -257.3Q2508.1 -307 2492.9 -342.5Q2477.7 -377.9 2450.2 -397.1Q2422.8 -416.2 2385.8 -416.2Q2349.3 -416.2 2321.8 -397.1Q2294.3 -378 2279.1 -342.5Q2263.9 -307 2263.9 -257.3Q2263.9 -208.4 2279.1 -172.8Q2294.3 -137.1 2321.8 -118.3Q2349.2 -99.4 2385.8 -99.4Z"/><image href="img/goutte.webp" x="2263.9" y="-416.2" width="244.2" height="316.8" preserveAspectRatio="none"/></g></g><ellipse class="eclat" cx="2333.4" cy="-223.7" rx="75.7" ry="79.2" fill="url(#gl-eclat)"/></g></svg>
+          <svg class="nom nom-pile" viewBox="0 -670.2 2652.6 1493.9" data-cx="596.6" data-cy="1212.4" data-rx="122.1" data-ry="158.4" aria-hidden="true" focusable="false"><defs><radialGradient id="gp-fond" cx=".56" cy=".8" r=".95"><stop offset="0" stop-color="#C1E4D9"/><stop offset=".45" stop-color="#428D79"/><stop offset="1" stop-color="#002219"/></radialGradient><radialGradient id="gp-eclat"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".4"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><clipPath id="gp-creux"><path d="M605 -99.4Q642 -99.4 669.4 -118.3Q696.9 -137.1 712.1 -172.8Q727.2 -208.5 727.2 -257.3Q727.2 -307 712.1 -342.5Q696.9 -377.9 669.4 -397.1Q642 -416.2 605 -416.2Q568.5 -416.2 541 -397.1Q513.5 -378 498.3 -342.5Q483.1 -307 483.1 -257.3Q483.1 -208.4 498.3 -172.8Q513.5 -137.1 541 -118.3Q568.4 -99.4 605 -99.4Z"/></clipPath></defs><path class="lettre" transform="translate(-52.6 0)" d="M188.1 -288.2V0H52.6V-515.6H185.7V-434.5Q205.2 -467.1 231.6 -488.9Q276.8 -526.2 345.8 -526.2Q400.6 -526.2 441.3 -502.7Q481.9 -479.1 504.8 -433.7Q527.7 -388.3 527.7 -322.4V0H392.2V-298.8Q392.2 -353 366.6 -380.6Q340.9 -408.2 293.8 -408.2Q263 -408.2 239 -395.8Q215 -383.4 201.6 -356.9Q188.1 -330.3 188.1 -288.2Z"/><path class="lettre" transform="translate(-52.6 0)" d="M828.6 11.7Q750.8 11.7 693.4 -22.7Q635.9 -57.2 604.6 -118.2Q573.3 -179.2 573.3 -257.3Q573.3 -336.3 605.2 -397.1Q637.1 -457.9 693.9 -492.6Q750.6 -527.3 823.6 -527.3Q880.3 -527.3 926.3 -507.8Q972.2 -488.3 1005.5 -452.6Q1038.8 -416.9 1056.9 -367.9Q1074.9 -319 1074.9 -259.8V-223.3H705.8Q707.1 -186.5 720.6 -157.9Q735.5 -126.4 763.7 -109.1Q791.9 -91.8 832.5 -91.8Q861.9 -91.8 884.6 -100.6Q907.4 -109.3 922.3 -124.9Q937.2 -140.6 944.2 -161.1L1069.5 -160.6Q1059.8 -110.1 1026 -71Q992.3 -32 941.5 -10.1Q890.7 11.7 828.6 11.7ZM706.8 -311.9H946.5Q943.5 -339.2 932.8 -360.6Q918.1 -390.3 890.9 -406.5Q863.7 -422.7 826.2 -422.7Q789.6 -422.7 762.2 -406.5Q734.8 -390.3 720.3 -360.6Q709.8 -339.2 706.8 -311.9Z"/><path class="lettre" transform="translate(-52.6 0)" d="M1404.9 -515.6V-407.9H1299.9V-154.6Q1299.9 -128.2 1310.7 -117.7Q1321.5 -107.3 1351.1 -107.3Q1363.2 -107.3 1379.5 -107.5Q1395.8 -107.7 1405.3 -107.7V0H1325.5Q1242.6 0 1203.3 -32.9Q1164 -65.7 1164 -134V-407.9H1074.8V-515.6H1164V-656.2H1299.9V-515.6Z"/><path class="lettre" transform="translate(-52.6 0)" d="M1759.7 -343.1V-232.8H1430.8V-343.1Z"/><path class="lettre" transform="translate(-8.6 800)" d="M338.7 -515.6V-407.9H233.8V-154.6Q233.8 -128.2 244.5 -117.7Q255.3 -107.3 284.9 -107.3Q297 -107.3 313.3 -107.5Q329.6 -107.7 339.1 -107.7V0H259.3Q176.4 0 137.1 -32.9Q97.9 -65.7 97.9 -134V-407.9H8.6V-515.6H97.9V-656.2H233.8V-515.6Z"/><path class="lettre" transform="translate(-8.6 800)" d="M605 11.7Q528.2 11.7 469.8 -22.1Q411.4 -55.9 378.8 -116.4Q346.3 -177 346.3 -257.3Q346.3 -338.1 378.8 -398.7Q411.4 -459.3 469.8 -493.3Q528.2 -527.3 605 -527.3Q682.7 -527.3 740.8 -493.3Q799 -459.3 831.6 -398.7Q864.1 -338.1 864.1 -257.3Q864.1 -177 831.6 -116.4Q799 -55.9 740.8 -22.1Q682.7 11.7 605 11.7ZM605 -99.4Q642 -99.4 669.4 -118.3Q696.9 -137.1 712.1 -172.8Q727.2 -208.5 727.2 -257.3Q727.2 -307 712.1 -342.5Q696.9 -377.9 669.4 -397.1Q642 -416.2 605 -416.2Q568.5 -416.2 541 -397.1Q513.5 -378 498.3 -342.5Q483.1 -307 483.1 -257.3Q483.1 -208.4 498.3 -172.8Q513.5 -137.1 541 -118.3Q568.4 -99.4 605 -99.4Z"/><path class="lettre" transform="translate(-8.6 800)" d="M1145.2 11.7Q1068.4 11.7 1010 -22.1Q951.6 -55.9 919 -116.4Q886.4 -177 886.4 -257.3Q886.4 -338.1 919 -398.7Q951.6 -459.3 1010 -493.3Q1068.4 -527.3 1145.2 -527.3Q1222.9 -527.3 1281 -493.3Q1339.2 -459.3 1371.7 -398.7Q1404.3 -338.1 1404.3 -257.3Q1404.3 -177 1371.7 -116.4Q1339.2 -55.9 1281 -22.1Q1222.9 11.7 1145.2 11.7ZM1145.2 -99.4Q1182.1 -99.4 1209.6 -118.3Q1237.1 -137.1 1252.3 -172.8Q1267.4 -208.5 1267.4 -257.3Q1267.4 -307 1252.3 -342.5Q1237.1 -377.9 1209.6 -397.1Q1182.1 -416.2 1145.2 -416.2Q1108.7 -416.2 1081.2 -397.1Q1053.6 -378 1038.5 -342.5Q1023.3 -307 1023.3 -257.3Q1023.3 -208.4 1038.5 -172.8Q1053.6 -137.1 1081.1 -118.3Q1108.6 -99.4 1145.2 -99.4Z"/><path class="lettre" transform="translate(-8.6 800)" d="M1585.5 -727.5V0H1450V-727.5Z"/><path class="lettre" transform="translate(-8.6 800)" d="M1654.2 0V-727.5H1789.7V-313.7H1790.7L1979.7 -515.6H2140.4L1935.6 -292.1L2151.5 0H1992.3L1833.2 -213.6L1789.7 -166.9V0Z"/><path class="lettre" transform="translate(-8.6 800)" d="M2162.7 0V-515.6H2298.2V0ZM2230.4 -585.3Q2196.4 -585.3 2174.1 -606.5Q2151.8 -627.6 2151.8 -659.1Q2151.8 -690.8 2174.1 -712Q2196.4 -733.3 2230.2 -733.3Q2264 -733.3 2286.6 -712.2Q2309.1 -691.1 2309.1 -659.1Q2309.1 -627.4 2286.5 -606.4Q2264 -585.3 2230.4 -585.3Z"/><path class="lettre" transform="translate(-8.6 800)" d="M2660.8 -515.6V-407.9H2555.8V-154.6Q2555.8 -128.2 2566.6 -117.7Q2577.4 -107.3 2607 -107.3Q2619.1 -107.3 2635.4 -107.5Q2651.7 -107.7 2661.2 -107.7V0H2581.4Q2498.5 0 2459.2 -32.9Q2419.9 -65.7 2419.9 -134V-407.9H2330.7V-515.6H2419.9V-656.2H2555.8V-515.6Z"/><g class="goutte"><path transform="translate(-8.6 800)" fill="#002219" stroke="#002219" stroke-width="2.5" d="M605 -99.4Q642 -99.4 669.4 -118.3Q696.9 -137.1 712.1 -172.8Q727.2 -208.5 727.2 -257.3Q727.2 -307 712.1 -342.5Q696.9 -377.9 669.4 -397.1Q642 -416.2 605 -416.2Q568.5 -416.2 541 -397.1Q513.5 -378 498.3 -342.5Q483.1 -307 483.1 -257.3Q483.1 -208.4 498.3 -172.8Q513.5 -137.1 541 -118.3Q568.4 -99.4 605 -99.4Z"/><g transform="translate(-8.6 800)"><g clip-path="url(#gp-creux)"><path fill="url(#gp-fond)" d="M605 -99.4Q642 -99.4 669.4 -118.3Q696.9 -137.1 712.1 -172.8Q727.2 -208.5 727.2 -257.3Q727.2 -307 712.1 -342.5Q696.9 -377.9 669.4 -397.1Q642 -416.2 605 -416.2Q568.5 -416.2 541 -397.1Q513.5 -378 498.3 -342.5Q483.1 -307 483.1 -257.3Q483.1 -208.4 498.3 -172.8Q513.5 -137.1 541 -118.3Q568.4 -99.4 605 -99.4Z"/><image href="img/goutte.webp" x="483.1" y="-416.2" width="244.1" height="316.8" preserveAspectRatio="none"/></g></g><ellipse class="eclat" cx="596.6" cy="576.3" rx="75.7" ry="79.2" fill="url(#gp-eclat)"/></g></svg>
+          <div class="scene-bas" id="scene-bas">
+            <p class="metier">Analyser une adresse, découper un réseau, configurer Cisco.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="#outils" data-vers="outils" data-icone="bas"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span><span>Calculer</span></span></a>
+              <a class="btn btn--secondary" href="https://github.com/angele-os/net-toolkit" data-icone="code"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg></span><span>Voir le code</span></span></a>
+            </div>
           </div>
         </div>
-        <!-- Le fil : un câble orange qui descend de la prise et souligne le titre (décoratif). -->
-        <div class="fil" aria-hidden="true"><span class="fil__bout"></span></div>
-      </div>
-      <div class="hero__bas">
-        <p class="hero__role">IPv4, VLSM &amp; Cisco IOS</p>
-        <div class="hero__texte">
-          <p class="lead">Analyser une adresse IPv4, découper un réseau en sous-réseaux de taille variable, puis en tirer la configuration Cisco du switch et du routeur. Les calculs se font dans le navigateur : rien n'est envoyé.</p>
-          <ul class="hero__meta">
-            <li>v1.1.0</li>
-            <li>Licence MIT</li>
-            <li>JavaScript natif</li>
-            <li>0 dépendance</li>
-          </ul>
-        </div>
+        <div class="lentille" id="lentille"><p class="manifeste large" id="manifeste">Un réseau bien découpé ne gaspille rien. Donne tes besoins : l'outil calcule les sous-réseaux, puis écrit la configuration du switch et du routeur.</p></div>
       </div>
     </section>
 
-    <div class="panel">
-      <noscript>
-        <p class="noscript">Cet outil a besoin de JavaScript pour faire les calculs : il ne fonctionne pas sans. Active JavaScript dans ton navigateur, puis recharge la page. Aucune donnée n'est envoyée : tout est calculé sur ton appareil.</p>
-      </noscript>
-      <p class="panel__label" aria-hidden="true">Outils — 03 ports</p>
-      <!-- Les onglets reprennent le panneau de brassage du portfolio : un port par outil, voyant orange sur l'outil ouvert. -->
-      <div class="tabs" role="tablist" aria-label="Outils">
-        <button class="tab" type="button" role="tab" id="tab-ip" aria-controls="panel-ip" aria-selected="true"><svg class="tab__port" viewBox="0 0 44 36" aria-hidden="true" focusable="false"><use href="#port"/></svg><span class="tab__num" aria-hidden="true">01</span><span class="tab__nom">Analyser une IP</span></button>
-        <button class="tab" type="button" role="tab" id="tab-vlsm" aria-controls="panel-vlsm" aria-selected="false" tabindex="-1"><svg class="tab__port" viewBox="0 0 44 36" aria-hidden="true" focusable="false"><use href="#port"/></svg><span class="tab__num" aria-hidden="true">02</span><span class="tab__nom">Plan VLSM</span></button>
-        <button class="tab" type="button" role="tab" id="tab-cisco" aria-controls="panel-cisco" aria-selected="false" tabindex="-1"><svg class="tab__port" viewBox="0 0 44 36" aria-hidden="true" focusable="false"><use href="#port"/></svg><span class="tab__num" aria-hidden="true">03</span><span class="tab__nom">Générateur Cisco</span></button>
-      </div>
+    <div class="feuille" id="feuille">
+      <!-- Le principe du VLSM : un /24 se découpe au défilement. Ce sont les vrais résultats du plan d'exemple (style.css, partie 6). -->
+      <section class="decoupe" id="decoupe" aria-labelledby="titre-decoupe">
+        <div class="decoupe-scene large">
+          <h2 class="phrase" id="titre-decoupe">256 adresses. <span class="suite-titre">À chacun sa part.</span></h2>
+          <div class="reseau">
+            <b class="reseau-nom" id="reseau-nom" aria-hidden="true">192.168.10.0/24</b>
+            <ul class="tranches" id="tranches" aria-label="Exemple : le réseau 192.168.10.0/24 découpé pour quatre besoins">
+          <li class="tranche tr-1"><span class="bloc"><i class="matiere"></i><i class="ton"></i><b class="prefixe" aria-hidden="true">/25</b></span><span class="etiquette"><b>Bureautique</b> <span>100 hôtes</span></span></li>
+          <li class="tranche tr-2"><span class="bloc"><i class="matiere"></i><i class="ton"></i><b class="prefixe" aria-hidden="true">/26</b></span><span class="etiquette"><b>Serveurs</b> <span>50 hôtes</span></span></li>
+          <li class="tranche tr-3"><span class="bloc"><i class="matiere"></i><i class="ton"></i><b class="prefixe" aria-hidden="true">/27</b></span><span class="etiquette"><b>Wi-Fi invités</b> <span>20 hôtes</span></span></li>
+          <li class="tranche tr-4"><span class="bloc"><i class="matiere"></i><i class="ton"></i></span><span class="etiquette"><b>Lien WAN</b> <span>2 hôtes</span></span></li>
+          <li class="tranche tr-5"><span class="bloc"><i class="matiere"></i><i class="ton"></i></span><span class="etiquette"><b>Libre</b> <span>28</span></span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="outils large" id="outils" aria-labelledby="titre-outils">
+        <h2 class="titre" id="titre-outils">Calculer. <span class="suite-titre">Tout reste dans ton navigateur.</span></h2>
+        <noscript>
+          <p class="noscript">Cet outil a besoin de JavaScript pour faire les calculs : il ne fonctionne pas sans. Active JavaScript dans ton navigateur, puis recharge la page. Aucune donnée n'est envoyée : tout est calculé sur ton appareil.</p>
+        </noscript>
+        <div class="tabs" role="tablist" aria-label="Outils">
+          <button class="tab" type="button" role="tab" id="tab-ip" aria-controls="panel-ip" aria-selected="true"><span class="tab-long">Analyser une </span>IP</button>
+          <button class="tab" type="button" role="tab" id="tab-vlsm" aria-controls="panel-vlsm" aria-selected="false" tabindex="-1">Plan VLSM</button>
+          <button class="tab" type="button" role="tab" id="tab-cisco" aria-controls="panel-cisco" aria-selected="false" tabindex="-1"><span class="tab-long">Générateur </span>Cisco</button>
+        </div>
 
       <!-- ===== Onglet 1 : analyser une IP ===== -->
       <section class="tabpanel" id="panel-ip" role="tabpanel" aria-labelledby="tab-ip" tabindex="0">
@@ -115,7 +107,7 @@
           <button class="pill js-exemple-ip" type="button" data-adresse="10.0.0.0/8">Gros réseau /8</button>
         </div>
 
-        <form class="form" id="form-ip" novalidate>
+        <form class="form form--ligne" id="form-ip" novalidate>
           <div class="field">
             <label for="ip-input">Adresse IP et préfixe</label>
             <p class="hint" id="ip-input-hint">Ex. 192.168.1.37/27 ou 192.168.1.37 255.255.255.224</p>
@@ -125,7 +117,7 @@
             <p class="field-error" id="ip-input-error"></p>
           </div>
           <div>
-            <button class="btn btn--primary" type="submit">Calculer</button>
+            <button class="btn btn--primary" type="submit"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span>Calculer</span></span></button>
           </div>
         </form>
 
@@ -136,15 +128,8 @@
               <p class="results-sub mono" id="ip-resume"></p>
             </div>
             <div class="actions">
-              <button class="btn btn--secondary btn--sm btn-copy" type="button" data-export="ip">
-                <svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>Copier</span>
-              </button>
-              <button class="btn btn--secondary btn--sm btn-csv" type="button" data-export="ip">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-                <span>Télécharger en CSV</span>
-              </button>
+              <button class="btn btn--secondary btn--sm btn-copy" type="button" data-export="ip" data-icone="copie"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5V4.5A2 2 0 0 1 4.5 2.5h9A1.5 1.5 0 0 1 15 4v1"/></svg></span><span>Copier</span></span><svg class="btn-anneau" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="20" pathLength="100"/></svg><span class="btn-fait" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Copié</span></span></button>
+              <button class="btn btn--secondary btn--sm btn-csv" type="button" data-export="ip" data-icone="bas"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 20h14"/></svg></span><span><span class="sr-only">Télécharger en </span>CSV</span></span><svg class="btn-anneau" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="20" pathLength="100"/></svg><span class="btn-fait" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Téléchargé</span></span></button>
             </div>
           </div>
 
@@ -189,15 +174,12 @@
             <legend>Besoins</legend>
             <p class="hint">Un sous-réseau par ligne : son nom et le nombre d'hôtes à connecter.</p>
             <ol class="besoins__liste" id="besoins-liste"></ol>
-            <button class="btn btn--secondary btn--sm" type="button" id="btn-ajouter" aria-describedby="besoins-limite">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              <span>Ajouter un besoin</span>
-            </button>
+            <button class="btn btn--secondary btn--sm" type="button" id="btn-ajouter" aria-describedby="besoins-limite"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Ajouter un besoin</span></span></button>
             <p class="hint besoins__limite" id="besoins-limite"></p>
           </fieldset>
 
           <div>
-            <button class="btn btn--primary" type="submit">Calculer</button>
+            <button class="btn btn--primary" type="submit"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span>Calculer</span></span></button>
           </div>
         </form>
 
@@ -208,15 +190,8 @@
               <p class="results-sub mono" id="vlsm-resume"></p>
             </div>
             <div class="actions">
-              <button class="btn btn--secondary btn--sm btn-copy" type="button" data-export="vlsm">
-                <svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>Copier</span>
-              </button>
-              <button class="btn btn--secondary btn--sm btn-csv" type="button" data-export="vlsm">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-                <span>Télécharger en CSV</span>
-              </button>
+              <button class="btn btn--secondary btn--sm btn-copy" type="button" data-export="vlsm" data-icone="copie"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5V4.5A2 2 0 0 1 4.5 2.5h9A1.5 1.5 0 0 1 15 4v1"/></svg></span><span>Copier</span></span><svg class="btn-anneau" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="20" pathLength="100"/></svg><span class="btn-fait" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Copié</span></span></button>
+              <button class="btn btn--secondary btn--sm btn-csv" type="button" data-export="vlsm" data-icone="bas"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 20h14"/></svg></span><span><span class="sr-only">Télécharger en </span>CSV</span></span><svg class="btn-anneau" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="20" pathLength="100"/></svg><span class="btn-fait" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Téléchargé</span></span></button>
             </div>
           </div>
 
@@ -224,21 +199,17 @@
 
           <!-- Barre de répartition : SVG dont les largeurs sont des attributs (x="12.5%", width="25%"),
                et non des styles en ligne interdits par la CSP. Le tableau ci-dessous reste la référence. -->
-          <div class="card">
+          <div class="card card--barre">
             <h3 id="vlsm-barre-titre">Répartition du réseau</h3>
-            <svg class="barre" role="img" aria-labelledby="vlsm-barre-titre" aria-describedby="vlsm-barre-desc">
+            <svg class="barre-plan" role="img" aria-labelledby="vlsm-barre-titre" aria-describedby="vlsm-barre-desc">
               <defs>
                 <!-- Hachures de l'espace libre : bandes obliques répétées -->
                 <pattern id="hachures" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <rect class="hachures__fond" width="8" height="8"/>
                   <rect class="hachures__trait" width="3" height="8"/>
                 </pattern>
-                <!-- Coins arrondis de la barre -->
-                <clipPath id="barre-arrondi">
-                  <rect width="100%" height="100%" rx="4"/>
-                </clipPath>
               </defs>
-              <g clip-path="url(#barre-arrondi)" id="vlsm-barre-segments"></g>
+              <g id="vlsm-barre-segments"></g>
             </svg>
             <!-- Description complète pour les lecteurs d'écran -->
             <p class="sr-only" id="vlsm-barre-desc"></p>
@@ -277,10 +248,7 @@
           </div>
 
           <div class="suite">
-            <button class="btn btn--primary" type="button" id="btn-envoyer-cisco" aria-describedby="envoyer-cisco-hint">
-              <span>Envoyer vers le générateur Cisco</span>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </button>
+            <button class="btn btn--primary" type="button" id="btn-envoyer-cisco" aria-describedby="envoyer-cisco-hint" data-icone="droite"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span>Envoyer vers le générateur Cisco</span></span></button>
             <p class="hint" id="envoyer-cisco-hint">Ouvre l'onglet « Générateur Cisco » avec ces sous-réseaux préremplis.</p>
           </div>
         </section>
@@ -290,9 +258,8 @@
       <section class="tabpanel" id="panel-cisco" role="tabpanel" aria-labelledby="tab-cisco" tabindex="0" hidden>
         <!-- Affiché tant qu'aucun plan n'a été envoyé depuis l'onglet VLSM -->
         <div class="vide" id="cisco-vide">
-          <svg class="vide__port" viewBox="0 0 44 36" aria-hidden="true" focusable="false"><use href="#port"/></svg>
           <p>Le générateur part d'un plan d'adressage. Calcule un plan dans l'onglet « Plan VLSM », puis clique sur « Envoyer vers le générateur Cisco ».</p>
-          <button class="btn btn--secondary btn--sm" type="button" id="btn-aller-vlsm">Aller au plan VLSM</button>
+          <button class="btn btn--secondary btn--sm" type="button" id="btn-aller-vlsm"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span>Aller au plan VLSM</span></span></button>
         </div>
 
         <form class="form" id="form-cisco" novalidate hidden>
@@ -436,7 +403,7 @@
           </fieldset>
 
           <div>
-            <button class="btn btn--primary" type="submit">Générer les configurations</button>
+            <button class="btn btn--primary" type="submit"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span>Générer les configurations</span></span></button>
             <!-- Erreur qui ne concerne aucun champ en particulier -->
             <p class="field-error form-error" id="cisco-erreur" tabindex="-1"></p>
           </div>
@@ -451,24 +418,16 @@
           </div>
 
           <div class="avertissement" role="note">
-            <svg class="icon avertissement__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <svg class="ic avertissement__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
             <p><strong>Configuration à relire et à tester (par exemple dans Packet Tracer) avant tout usage sur un équipement réel.</strong> Remplace les marqueurs <code>&lt;A_REMPLACER&gt;</code>.</p>
           </div>
 
           <div class="card config">
             <div class="config__tete">
-              <svg class="config__port" viewBox="0 0 44 36" aria-hidden="true" focusable="false"><use href="#port"/></svg>
               <h3 id="cisco-switch-titre">Switch</h3>
               <div class="actions">
-                <button class="btn btn--secondary btn--sm btn-copy" type="button" data-config="switch">
-                  <svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                  <span>Copier<span class="sr-only"> la configuration du switch</span></span>
-                </button>
-                <button class="btn btn--secondary btn--sm btn-txt" type="button" data-config="switch">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-                  <span>Télécharger en .txt<span class="sr-only"> la configuration du switch</span></span>
-                </button>
+                <button class="btn btn--secondary btn--sm btn-copy" type="button" data-config="switch" data-icone="copie"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5V4.5A2 2 0 0 1 4.5 2.5h9A1.5 1.5 0 0 1 15 4v1"/></svg></span><span>Copier<span class="sr-only"> la configuration du switch</span></span></span><svg class="btn-anneau" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="20" pathLength="100"/></svg><span class="btn-fait" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Copié</span></span></button>
+                <button class="btn btn--secondary btn--sm btn-txt" type="button" data-config="switch" data-icone="bas"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 20h14"/></svg></span><span><span class="sr-only">Télécharger en </span>.txt<span class="sr-only"> de la configuration du switch</span></span></span><svg class="btn-anneau" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="20" pathLength="100"/></svg><span class="btn-fait" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Téléchargé</span></span></button>
               </div>
             </div>
             <!-- Zone défilante : tabindex="0" pour la faire défiler au clavier, role="region" pour la nommer. -->
@@ -477,37 +436,35 @@
 
           <div class="card config">
             <div class="config__tete">
-              <svg class="config__port" viewBox="0 0 44 36" aria-hidden="true" focusable="false"><use href="#port"/></svg>
               <h3 id="cisco-routeur-titre">Routeur</h3>
               <div class="actions">
-                <button class="btn btn--secondary btn--sm btn-copy" type="button" data-config="routeur">
-                  <svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                  <span>Copier<span class="sr-only"> la configuration du routeur</span></span>
-                </button>
-                <button class="btn btn--secondary btn--sm btn-txt" type="button" data-config="routeur">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-                  <span>Télécharger en .txt<span class="sr-only"> la configuration du routeur</span></span>
-                </button>
+                <button class="btn btn--secondary btn--sm btn-copy" type="button" data-config="routeur" data-icone="copie"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5V4.5A2 2 0 0 1 4.5 2.5h9A1.5 1.5 0 0 1 15 4v1"/></svg></span><span>Copier<span class="sr-only"> la configuration du routeur</span></span></span><svg class="btn-anneau" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="20" pathLength="100"/></svg><span class="btn-fait" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Copié</span></span></button>
+                <button class="btn btn--secondary btn--sm btn-txt" type="button" data-config="routeur" data-icone="bas"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 20h14"/></svg></span><span><span class="sr-only">Télécharger en </span>.txt<span class="sr-only"> de la configuration du routeur</span></span></span><svg class="btn-anneau" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="20" pathLength="100"/></svg><span class="btn-fait" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Téléchargé</span></span></button>
               </div>
             </div>
             <pre class="config__texte" id="cisco-routeur" tabindex="0" role="region" aria-labelledby="cisco-routeur-titre"></pre>
           </div>
         </section>
       </section>
+      </section>
     </div>
-  </main>
 
-  <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <p>net-toolkit — licence MIT</p>
-      <p class="site-footer__liens">
-        <a href="https://ange-bonkoski.fr">Portfolio</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://github.com/angele-os/net-toolkit">Dépôt GitHub</a>
-      </p>
-    </div>
-  </footer>
+    <!-- Fin : la feuille blanche se soulève et découvre le verre de l'accueil. -->
+    <section class="fin" id="fin" aria-labelledby="titre-fin">
+      <div class="fin-int large" id="fin-int">
+        <h2 class="fin-titre" id="titre-fin">Le code est ouvert.</h2>
+        <p class="fin-texte">224 tests tournent à chaque modification, et le site n'est publié que s'ils passent tous. Aucune dépendance, aucun cookie.</p>
+        <div class="actions">
+          <a class="btn btn--blanc" href="https://github.com/angele-os/net-toolkit" data-icone="sortie"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span class="btn-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span><span>Voir le code</span></span></a>
+          <a class="btn btn--clair" href="#outils" data-vers="outils"><i class="btn-fond" aria-hidden="true"></i><span class="btn-mot"><span>Revenir aux outils</span></span></a>
+        </div>
+        <footer class="pied">
+          <p>Fait par <a href="https://ange-bonkoski.fr">Ange Bonkoski</a></p>
+          <p>Licence MIT</p>
+        </footer>
+      </div>
+    </section>
+  </main>
 
   <!-- Annonces pour les lecteurs d'écran (« Copié », résultat affiché…) -->
   <p class="sr-only" id="annonce" role="status" aria-live="polite"></p>
@@ -526,7 +483,7 @@
         <p class="field-error"></p>
       </div>
       <button class="btn-icon besoin__suppr js-supprimer" type="button">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </li>
   </template>

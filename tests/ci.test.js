@@ -21,7 +21,7 @@ test('le déploiement ne publie que les fichiers du site, après les tests', () 
   const deploy = workflows.find((w) => w.nom === 'deploy.yml')?.texte;
   assert.ok(deploy, 'deploy.yml absent');
   // Liste blanche exacte des fichiers copiés dans _site.
-  assert.match(deploy, /cp index\.html 404\.html favicon\.svg robots\.txt sitemap\.xml _site\/\n\s*cp -R css js fonts _site\//);
+  assert.match(deploy, /cp index\.html 404\.html favicon\.svg robots\.txt sitemap\.xml _site\/\n\s*cp -R css js fonts img _site\//);
   // Le job deploy attend les tests et la construction.
   assert.match(deploy, /deploy:[\s\S]*needs: \[test, build\]/);
   // Les droits d'écriture n'apparaissent qu'une fois (dans le job deploy).

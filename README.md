@@ -13,6 +13,8 @@ Calculateur IPv4 et VLSM qui fonctionne entièrement dans le navigateur : analys
 
 HTML, CSS et JavaScript sans framework, sans dépendance npm.
 
+![Page d'accueil de net-toolkit, avec une goutte de verre vert dans la lettre o](docs/capture-accueil.png)
+
 ![Capture d'écran : configurations du switch et du routeur générées pour le plan d'exemple, avec l'avertissement « à relire et à tester » et les boutons Copier et Télécharger](docs/capture-cisco.png)
 
 ### En bref
@@ -152,15 +154,14 @@ Les tests couvrent :
 
 ### Interface
 
-L'interface reprend l'identité visuelle de mon portfolio ([ange-bonkoski.fr](https://ange-bonkoski.fr)), « le fil » : les deux sites partagent la même palette, les mêmes polices et le même motif de câble réseau.
+L'interface parle le même langage visuel que mon portfolio ([ange-bonkoski.fr](https://ange-bonkoski.fr)) : une page blanche, un seul objet par écran, de très grands titres.
 
-- **Palette** : papier `#ECEDE8`, feuille `#FAFAF7`, encre `#15181B`, et un seul accent, l'orange du câble `#EE4F1A` (assombri en `#A5360B` quand il sert de texte).
-- **Typographie** : Newsreader pour les titres et les grands chiffres, Instrument Sans pour l'interface, IBM Plex Mono pour les données réseau (adresses, masques, préfixes, configurations).
-- **Le fil** : un câble part de la prise RJ45 du titre ; les trois onglets sont les ports d'un panneau de brassage (voyant orange sur l'outil ouvert) ; les configurations Cisco s'affichent sur le seul panneau sombre de la page.
-- **Animations** : uniquement en CSS (aucune bibliothèque), courtes, et coupées si le système demande « moins de mouvement » (`prefers-reduced-motion`).
-- **Responsive** : de 320 px à 1920 px sans défilement horizontal ; sur petit écran, chaque ligne du plan VLSM devient une fiche, sans masquer de donnée.
-- **Accessibilité** : contrastes WCAG 2.2 AA, focus visible, navigation complète au clavier, cibles tactiles de 44 px.
-- **CSP inchangée** : tout est servi par le site (`css/`, `fonts/`), y compris le grain de papier (`css/grain.svg`) ; aucun style en ligne, aucune image `data:`.
+- **Couleur** : noir, blanc et gris. Le verre est vert, comme le voyant d'un lien réseau actif. Les seules autres couleurs sont celles des sous-réseaux, les mêmes dans la scène d'accueil, la barre de répartition et le tableau.
+- **Typographie** : Inter pour toute la page, IBM Plex Mono pour le binaire et les configurations.
+- **Animations** : au défilement, on traverse la goutte de verre du titre, puis un /24 se découpe en quatre sous-réseaux (les vrais résultats du plan d'exemple). Écrites sans bibliothèque (`js/scene.js`, `js/commandes.js`, `js/mouvement.js`), séparées des calculs, et coupées si le système demande « moins de mouvement ». Le bouton « Calculer » mène directement à l'outil.
+- **Responsive** : de 320 px à 2560 px sans défilement horizontal ; sur petit écran, chaque ligne du plan VLSM devient une fiche, sans masquer de donnée.
+- **Accessibilité** : aucune erreur axe-core, focus visible, navigation complète au clavier.
+- **CSP inchangée** : polices, images et scripts sont servis par le site ; aucun style ni script en ligne, aucune image `data:`.
 
 ### Sécurité
 
@@ -176,7 +177,7 @@ net-toolkit est une page statique : pas de serveur, pas de base de données, pas
 
 ### Licence
 
-Code distribué sous licence MIT : voir [LICENSE](LICENSE). Les polices Newsreader, Instrument Sans et IBM Plex Mono, auto-hébergées dans `fonts/`, sont distribuées sous SIL Open Font License 1.1 : voir [fonts/README.md](fonts/README.md).
+Code distribué sous licence MIT : voir [LICENSE](LICENSE). Les polices Inter et IBM Plex Mono, auto-hébergées dans `fonts/`, sont distribuées sous SIL Open Font License 1.1 : voir [fonts/README.md](fonts/README.md).
 
 ---
 
@@ -315,7 +316,7 @@ The tests cover:
 
 ### Interface
 
-The interface shares the visual identity of my portfolio ([ange-bonkoski.fr](https://ange-bonkoski.fr)): warm paper background, ink text, a single orange accent drawn as a network cable, Newsreader for headings, Instrument Sans for the interface and IBM Plex Mono for network data. The three tabs are the ports of a patch panel, and the Cisco configurations are shown on the only dark panel of the page. Animations are CSS-only and respect `prefers-reduced-motion`; the layout works from 320 px to 1920 px with no horizontal scrolling, and meets WCAG 2.2 AA contrast. The CSP is unchanged: every resource, including the paper grain (`css/grain.svg`), is served by the site itself.
+The interface speaks the same visual language as my portfolio ([ange-bonkoski.fr](https://ange-bonkoski.fr)): a white page, one object per screen, very large headings. The glass is green, like the link LED of a network port, and the only other colours are those of the subnets. Scrolling takes you through the glass drop in the title, then splits a /24 into the four subnets of the sample plan. Animations use no library, are kept apart from the calculations, and are disabled by `prefers-reduced-motion`. The layout works from 320 px to 2560 px with no horizontal scrolling, with no axe-core violations. The CSP is unchanged: every resource is served by the site itself.
 
 ### Security
 
@@ -331,4 +332,4 @@ net-toolkit is a static page: no server, no database, no account, and input neve
 
 ### License
 
-Code released under the MIT License: see [LICENSE](LICENSE). The Newsreader, Instrument Sans and IBM Plex Mono fonts, self-hosted in `fonts/`, are released under the SIL Open Font License 1.1: see [fonts/README.md](fonts/README.md).
+Code released under the MIT License: see [LICENSE](LICENSE). The Inter and IBM Plex Mono fonts, self-hosted in `fonts/`, are released under the SIL Open Font License 1.1: see [fonts/README.md](fonts/README.md).
